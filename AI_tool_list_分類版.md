@@ -285,6 +285,7 @@
     - **[AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners)**（Microsoft）— 18 堂 AI agent 入門課：工具呼叫、Agentic RAG、規劃、多 agent、MCP／A2A、context engineering、記憶、電腦操作 agent、本機 agent 與安全；每堂有課文、Python notebook，前 13 堂附影片，含繁體中文翻譯。MIT。⚠️ 範例用 Microsoft Agent Framework＋Azure Foundry，多數需 Azure 帳號。
 - **學習工具**
     - **[PaperRead](https://github.com/YuriyLin/PaperRead)** — 以繁體中文閱讀學術論文的研究工作區：論文探索、待讀看板、摘要、閱讀路徑、心智圖與 PDF 對照精讀；支援雲端與本地模型。MIT。
+    - **[LearnHarness](https://github.com/amosblomqvist/learnharness)** — 用 AI agent 當家教的桌面 app：先探測你的程度、畫出依賴圖再一步步教，另開練習 session 出變化題；作答時可寫下推理供 agent 調整，教過的內容存成跨 session 的知識圖譜；可附 PDF 讓 agent 裁圖標註。模型自備（API、ChatGPT／Copilot／Grok 訂閱、Claude Code CLI、本地 OpenAI 相容端點），資料存本機。macOS／Windows／Linux。AGPL-3.0。
 
 ---
 
@@ -409,3 +410,4 @@
 - 影片製作新增「虛擬主播 / 2D 虛擬形象」小類與 Keshin2D（瀏覽器 2D avatar，可從一張角色圖做模型）。
 - 電腦視覺新增「串流 3D 重建」小類與 LingBot-Map（Robbyant 的影片轉相機軌跡＋點雲模型）。
 - 資安新增「模型檔供應鏈掃描」小類與 GGUF Radar（檢查 GGUF 藏匿程式與被下毒的 chat template）。
+- 學習資源的學習工具區新增 LearnHarness（AI agent 家教桌面 app，附跨 session 知識圖譜）。

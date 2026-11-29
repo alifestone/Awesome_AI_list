@@ -97,6 +97,16 @@ Microsoft 官方的 AI agent 入門課：18 堂課，每堂有課文、短影片
 - 用中英對照與 AI 標註輔助精讀英文論文。
 - 注意：macOS 沒有桌面版；AI 只整理已搜尋到的論文。
 
+### [LearnHarness](LearnHarness.md)
+
+用 AI agent 當家教的桌面 app：先探測你在每個前置概念上懂到哪裡，畫出到目標的依賴圖，再一步步「預測 → 解說 → 檢查」地教，另開練習 session 出變化題。教過的內容存成知識圖譜，之後的課程接著用。模型自備（API 金鑰、ChatGPT／Copilot／Grok 訂閱、Claude Code CLI 或本地 OpenAI 相容端點），資料存本機。AGPL-3.0；macOS、Windows、Linux 都有。
+
+可以做到：
+- 搞懂一個難的觀念，並在作答時寫下推理，讓 agent 依你的想法調整教法。
+- 附上講義或教科書 PDF，讓 agent 照材料教、直接在投影片圖上標註。
+- 累積跨 session 的知識圖譜，從中出練習題。
+- 注意：讀到的內容會送到模型服務商；專案很新（v0.x）。
+
 ## 怎麼挑
 
 - **想學容器與 K8s**：Learn Docker and K8s。
@@ -109,3 +119,4 @@ Microsoft 官方的 AI agent 入門課：18 堂課，每堂有課文、短影片
 - **想自己從零訓練一個 LLM，連後訓練與 RL 一起學**：Train LLM From Scratch。
 - **已經會訓練 dense 模型，要在叢集上訓練 MoE**：The Ultimate MoE Training Handbook。
 - **要讀學術論文、想要繁體中文輔助**：PaperRead。
+- **想讓 AI 家教針對你的程度教一個難的觀念，並長期累積進度**：LearnHarness。
