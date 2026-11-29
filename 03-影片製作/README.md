@@ -139,6 +139,15 @@ HeyGen 的開源框架：寫 HTML／CSS／動畫，渲染成確定性的 MP4，�
 - 用截圖重建 UI 做高畫質運鏡，不必錄螢幕。
 - 參考動態設計的節奏、銜接、運鏡方法論。
 
+### [Moodreel](Moodreel.md)
+
+「Moodboard in, reel out」：在本機量測參考影片的配色、質感、時間、緩動與運鏡，讓 coding agent 寫成有出處的風格包，再用程式碼（`window.render(t)`）畫出同風格、內容全新的影片；`compare`／`diff` 找出跟參考差最多的段落與剪接點偏差幾幀。附配樂、對拍、交付檢查，可匯出到 HyperFrames／Remotion。核心 MIT。⚠️ pre-alpha；量測準度只在程式渲染的測試片上驗證過；選用的 `kit/3dcv` 為 CC BY-NC-SA（非商用）。
+
+可以做到：
+- 學一支喜歡的動態設計片的節奏與運鏡，做成自己產品的影片。
+- 把視覺風格整理成有數據根據、可重複使用的風格包。
+- 重製時逐鏡比對，知道哪幾秒差最多、剪接點差幾幀。
+
 ## 剪輯 / 處理
 
 ### [ffmpeg-skill](ffmpeg-skill.md)
@@ -311,7 +320,7 @@ Claude Opus 5.5 在 Claude Code 裡生成的音樂 MV 原始碼，作者只給�
 - **想找 LLM 寫程式做動畫的範例與 prompt**：Awesome Opus 5.5 Videos（有完整原始碼的範例看 PDoomVideo）。
 - **數學、科學解說動畫**：Manim（新手可先用社群版 Manim CE）。
 - **用 Python 腳本批次剪片、疊字幕、做自訂特效**：MoviePy（要最快的處理速度則直接用 ffmpeg-skill）。
-- **產品發表片、動態設計**：HyperFrames、Remotion，或用 Cinetic、onetake 這類 skill 加上導演思維。
+- **產品發表片、動態設計**：HyperFrames、Remotion，或用 Cinetic、onetake 這類 skill 加上導演思維；手上有想模仿的參考片、要量出它的節奏與運鏡再畫新片，用 Moodreel。
 - **剪現有素材**：本機用 ffmpeg-skill，要時間軸介面用 Palmier Pro，雲端用 ChatCut。
 - **用 AI 生成畫面**：要在自己顯卡上跑開源影片模型用 WanGP，要動漫風格用 Index-AniSora；要一次接 30 多個商用模型、交付可編輯的 AE 專案用 Higgsfield MCP；要類似 Higgsfield 的畫布＋時間軸、但專案留在本機用 BeatDesign；已有 LibTV 會員、想一句話交給平台出片（不在意模型與 prompt 控制）用 LibTV Skills；要精準控制鏡位與物理用 Code Video Model（需 GPU 與多個外部 API）。
 - **要一個在瀏覽器裡即時動的 2D 虛擬形象（直播、VTuber），或想從一張角色圖做出可動模型**：Keshin2D。

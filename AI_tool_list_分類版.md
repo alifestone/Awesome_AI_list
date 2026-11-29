@@ -81,6 +81,7 @@
     - **[MoviePy](https://github.com/Zulko/moviepy)** — 用 Python 寫程式剪片的老牌函式庫：剪裁、串接、疊字幕標題、合成與自訂特效，輸出 MP4／WebM／GIF；底層呼叫 FFmpeg。本身不是 AI 工具。⚠️ v2.0 與 v1 不相容，舊教學語法常失效。MIT。
     - **[Cinetic](https://github.com/Leonxlnx/cinetic)** — 讓 coding agent「導演」短片的 skill：先構思故事，再定品牌、配樂、渲染，最後由多個評審角色檢查。MIT。
     - **[onetake](https://github.com/feitangyuan/onetake)** — Claude Agent Skill，做「一鏡到底」的產品發表片、預告與功能演示動效。⚠️ PolyForm Noncommercial（非商用）。
+    - **[Moodreel](https://github.com/gnipbao/moodreel)**（gnipbao）— 「Moodboard in, reel out」：本機量測參考影片的配色、質感、時間、緩動與運鏡，讓 coding agent 寫成每個數值都有出處的風格包，再用程式碼畫出同風格的新片（不用影像生成）；`compare`／`diff` 逐鏡比對、算剪接點偏差幾幀。附配樂與對拍、交付檢查，可匯出到 HyperFrames／Remotion。核心 MIT。⚠️ pre-alpha；量測準度只在程式渲染測試片上驗證；選用的 `kit/3dcv` 為 CC BY-NC-SA（非商用）。
 - **剪輯 / 處理**
     - **[ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill)** — 給 coding agent 的本地 FFmpeg 剪輯 skill：剪接、字幕、響度、調色、平台交付檢查等 42 個工具，也可當 MCP。
     - **[ChatCut](https://github.com/ChatCut-Inc/agent-plugin)** — 線上對話式剪輯服務；agent-plugin 讓 coding agent 透過 MCP 直接改 ChatCut 雲端專案的時間軸。商業服務。
@@ -411,3 +412,4 @@
 - 電腦視覺新增「串流 3D 重建」小類與 LingBot-Map（Robbyant 的影片轉相機軌跡＋點雲模型）。
 - 資安新增「模型檔供應鏈掃描」小類與 GGUF Radar（檢查 GGUF 藏匿程式與被下毒的 chat template）。
 - 學習資源的學習工具區新增 LearnHarness（AI agent 家教桌面 app，附跨 session 知識圖譜）。
+- 影片製作的程式化影片區新增 Moodreel（量測參考片風格與節奏，再用程式碼畫新片）。
