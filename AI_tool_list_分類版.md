@@ -268,6 +268,7 @@
 - **[dLLM](https://github.com/ZHZisZZ/dllm)** — 擴散語言模型的訓練、推論與評測函式庫：LLaDA、Dream 範例，MDLM、BD3LM、Edit Flows、Fast-dLLM、diffu-GRPO，可把自迴歸模型或 BERT 改成擴散模型。Apache-2.0。
 - **[colibri](https://github.com/JustVugg/colibri)** — 純 C 的分層 MoE 推論引擎：熱門專家放 GPU（CUDA／Vulkan／Metal）、溫的放 RAM、冷的從 NVMe 串流；13 個引擎涵蓋 GLM-5.2、Kimi K3、DeepSeek V4／V4.1 Flash、Qwen3.6／3.8 等，可直接讀 GGUF，附一步安裝、OpenAI／Anthropic 相容 API 與 Jev 相容的 System One 決策 API。Apache-2.0。⚠️ 大模型速度由硬碟決定，筆電上可能不到 1 tok/s。
 - **[Betelgeuse](https://github.com/Betelgeuse-AI/Betelgeuse)** — llama.cpp 的 C++／CUDA fork：MoE 路由專家按需從 NVMe 分頁進有上限的 VRAM 池，用 RTX 3060 12 GB + 16 GB RAM 跑 DeepSeek-V4.1-Flash（748B）與 Qwen3.8 Flash Next（自測熱跑約 19／22 tok/s），附 OpenAI 相容 `bel-server`。MIT（模型權重另依上游授權）。⚠️ 實驗性：只認證 `sm_86`＋Linux＋本機 NVMe，單一 context、記錄的 context 只有 512。
+- **[OpenVINO](https://github.com/openvinotoolkit/openvino)**（Intel）— 官方開源推論工具組：PyTorch／TensorFlow／ONNX 等模型轉檔後，在 CPU（x86、ARM）、Intel 內顯／獨顯與 Core Ultra NPU 上最佳化執行；涵蓋視覺、語音、LLM、VLM、文生圖，另有 GenAI 函式庫、NNCF 壓縮、Model Server，可當 ONNX Runtime／vLLM／torch.compile 後端。Apache-2.0。⚠️ `ovc` 預設送匿名統計到 Google Analytics，需 `opt_in_out --opt_out`。
 - **[Qwen Fixed Chat Templates](https://huggingface.co/froggeric/Qwen-Fixed-Chat-Templates)** — 修正版的 Qwen chat template（依名稱判斷）。
 
 ---
@@ -415,3 +416,4 @@
 - 學習資源的學習工具區新增 LearnHarness（AI agent 家教桌面 app，附跨 session 知識圖譜）。
 - 影片製作的程式化影片區新增 Moodreel（量測參考片風格與節奏，再用程式碼畫新片）。
 - 學習資源的課程 / 教材區新增 MIT 6.5940 EfficientML（MIT Han Lab 高效深度學習課程，搭配 llm-awq）。
+- 推論與訓練引擎新增 OpenVINO（Intel 官方推論工具組，CPU／Intel GPU／NPU；已做靜態安全檢查）。

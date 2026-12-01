@@ -127,6 +127,15 @@ llama.cpp 的 C++／CUDA fork，把 MoE 路由專家按需從 NVMe 分頁進有�
 - 以 `bel-server` 提供 OpenAI 相容 API，或用 `bel-cli` 互動聊天。
 - 研究 VRAM 熱池、`io_uring` 專家串流與 Engram 表暫存的實作。
 
+### [OpenVINO](OpenVINO.md)
+
+Intel 官方開源推論工具組：把 PyTorch、TensorFlow、ONNX 等模型轉成 OpenVINO 格式，針對 CPU（x86、ARM）、Intel 內顯／獨顯與 Core Ultra NPU 最佳化後執行；涵蓋視覺、語音、LLM、VLM、文生圖，另有 GenAI 函式庫、NNCF 壓縮與 Model Server。C++／Python／C／Node.js API。Apache-2.0。⚠️ 模型轉換工具 `ovc` 預設送匿名使用統計到 Google Analytics，用 `opt_in_out --opt_out` 關閉。
+
+可以做到：
+- 沒有 NVIDIA GPU，用 Intel 筆電的內顯或 NPU 本機跑 LLM、Whisper、YOLO。
+- 把模型轉檔後部署到邊緣裝置，不必帶原本的訓練框架。
+- 當 ONNX Runtime、vLLM、`torch.compile`、Hugging Face Optimum 的 Intel 加速後端。
+
 ### [Qwen Fixed Chat Templates](Qwen-Fixed-Chat-Templates.md)
 
 不是模型，而是可直接替換的 Qwen 3.5／3.6／3.8 Jinja chat template，修正官方模板的渲染錯誤、KV cache 失效、空白 `<think>` 污染、agent 卡死等問題。
@@ -149,5 +158,6 @@ llama.cpp 的 C++／CUDA fork，把 MoE 路由專家按需從 NVMe 分頁進有�
 - **想了解超長任務 agent 的大規模 RL 訓練怎麼做（研究參考）**：QwenGyre（只有論文）。
 - **想訓練或研究擴散語言模型（LLaDA、Dream 等）**：dLLM。
 - **只有 RTX 3060 12 GB、16 GB RAM，想跑 DeepSeek-V4.1-Flash 或 Qwen3.8 Flash Next（實驗性，限 Linux）**：Betelgeuse。
+- **手上是 Intel CPU／內顯／Arc／Core Ultra NPU，想讓模型跑更快或部署到邊緣裝置**：OpenVINO。
 - **本地跑 Qwen 一直出問題（渲染錯誤、KV cache 失效、agent 卡住）**：先換 Qwen Fixed Chat Templates。
 - 可以跑哪些模型，見 [模型](../10-模型/)。
