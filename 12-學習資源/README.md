@@ -85,6 +85,15 @@ Microsoft 官方的 AI agent 入門課：18 堂課，每堂有課文、短影片
 - 跟著 notebook 用 Microsoft Agent Framework 做出會用工具、能規劃、多 agent 協作的範例。
 - 部分範例改接 OpenAI 相容服務，或用 Foundry Local 在本機跑。
 
+### [MIT 6.5940 EfficientML](MIT-6.5940-EfficientML.md)
+
+MIT Han Lab（Song Han）的「TinyML and Efficient AI Computing」課程，最新一期 2026 秋季：剪枝、量化、神經架構搜尋、知識蒸餾、微控制器上的 TinyML，再到 LLM 量化與部署、長 context、ViT、擴散模型與分散式訓練。錄影與投影片公開，lab 多為 Colab。搭配同實驗室的 [llm-awq](https://github.com/mit-han-lab/llm-awq)（AWQ 4-bit 量化與 TinyChat 的官方實作，MIT）。⚠️ 課程材料未標示開放授權；博士班程度，需計算機結構與 ML 基礎。
+
+可以做到：
+- 照課表看影片、開 Colab 做剪枝、NAS、量化與筆電上部署 LLM 的 lab。
+- 對照 llm-awq 原始碼，看 AWQ 搜尋、W4A16 CUDA kernel 與 TinyChat 推論怎麼實作。
+- 注意：作業批改、直播只給 MIT 學生；網路二手介紹有不少過時細節，以官方課程頁為準。
+
 ## 學習工具
 
 ### [PaperRead](PaperRead.md)
@@ -118,5 +127,6 @@ Microsoft 官方的 AI agent 入門課：18 堂課，每堂有課文、短影片
 - **想要一套從數學到 agent 上線的完整路線，或讓 coding agent 當家教**：AI Engineering from Scratch。
 - **想自己從零訓練一個 LLM，連後訓練與 RL 一起學**：Train LLM From Scratch。
 - **已經會訓練 dense 模型，要在叢集上訓練 MoE**：The Ultimate MoE Training Handbook。
+- **想學模型壓縮與高效推論（量化、剪枝、TinyML、LLM 部署）**：MIT 6.5940 EfficientML。
 - **要讀學術論文、想要繁體中文輔助**：PaperRead。
 - **想讓 AI 家教針對你的程度教一個難的觀念，並長期累積進度**：LearnHarness。
