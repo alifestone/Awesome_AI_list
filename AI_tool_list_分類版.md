@@ -59,6 +59,7 @@
     - **[3D Gaussian Splatting for model city](https://github.com/rakeshsuthar6322/3d_gaussian_splatting_for_model_city)** — 手機繞拍影片 → COLMAP + Nerfstudio 訓練 3DGS → 輸出 PLY／USDZ，再生成碰撞網格放進 Isaac Sim 的實景數位分身管線。⚠️ 未附授權檔。
     - **[SuperSplat](https://github.com/playcanvas/supersplat)** — 瀏覽器內檢視、編輯、最佳化並發布 3D 高斯點雲的開源編輯器。
     - **[3D Model Anything](https://github.com/wesbos/3d-model-anything)**（Wes Bos）— iPhone LiDAR app 掃房間（RoomPlan、網格、帶位姿照片、深度），再用附的 scan-to-threejs skill 讓 agent 重建成可編輯的 Three.js 場景，並以同機位渲染對照原照片反覆修正；附檢視器與辦公室示範。程式碼與 skill 為 MIT。⚠️ 需 LiDAR iPhone、自行 Xcode 建置；只針對室內。
+    - **[SHARP](https://github.com/apple/ml-sharp)**（Apple，ICLR 2026）— 單張照片一次前饋、一般 GPU 不到一秒推論出整個場景的公制尺度 3D 高斯點雲（`.ply`），可在原機位附近即時渲染新視角；官方稱 LPIPS 比先前最佳降 25–34%（自評）。預測可跑 CPU／CUDA／MPS，渲染影片限 CUDA。程式碼寬鬆授權。⚠️ 權重僅限非商業研究。
 
 ---
 
@@ -417,3 +418,4 @@
 - 影片製作的程式化影片區新增 Moodreel（量測參考片風格與節奏，再用程式碼畫新片）。
 - 學習資源的課程 / 教材區新增 MIT 6.5940 EfficientML（MIT Han Lab 高效深度學習課程，搭配 llm-awq）。
 - 推論與訓練引擎新增 OpenVINO（Intel 官方推論工具組，CPU／Intel GPU／NPU；已做靜態安全檢查）。
+- 3D 建模與生成的 3D 重建與高斯點雲區新增 SHARP（Apple 單張照片 → 場景 3DGS，權重僅限非商業研究）。

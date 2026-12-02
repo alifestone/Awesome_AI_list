@@ -238,6 +238,15 @@ Wes Bos 的開源專案：iPhone app 用 LiDAR 掃房間（RoomPlan 牆門窗、
 - 用「同機位渲染 vs. 原照片」的迴圈讓 agent 自己找出並修正建模誤差。
 - 取得帶相機位姿、深度與 LiDAR 網格的室內掃描資料。
 
+### [SHARP](SHARP.md)
+
+Apple 的單目新視角合成模型（ICLR 2026）：一張照片一次前饋、一般 GPU 不到一秒就推論出整個場景的 3D 高斯點雲，有公制尺度，輸出標準 3DGS `.ply`，可在原機位附近以超過 100 FPS 渲染新視角。預測可跑 CPU／CUDA／Mac MPS，渲染軌跡影片限 CUDA。程式碼為寬鬆授權。⚠️ 權重僅限非商業研究。
+
+可以做到：
+- 把一張照片變成可以小幅推拉、平移鏡頭的 3D 場景（視差動畫、「3D 照片」）。
+- 用 `sharp predict --render` 從單張關鍵幀輸出相機軌跡影片。
+- 輸出的 `.ply` 直接丟進 SuperSplat 檢視、清理與發布。
+
 ## 怎麼挑
 
 - 要**精確、可製造的工程模型**：FreeCAD MCP、Rhino MCP、MAC，或在 OpenUSD 管線裡用 USD BRep；想讓自己的 agent 一路做到製造檢查、工程圖與送印，用 text-to-cad。
@@ -248,6 +257,6 @@ Wes Bos 的開源專案：iPhone app 用 LiDAR 掃房間（RoomPlan 牆門窗、
 - 要**單圖直接生成 3D 高斯點雲**（不是網格）：Idol（約 8 GB 顯存；注意相依編碼器的授權），生成後可用 SuperSplat 清理與發布。
 - 要**整個可探索場景**：World Labs（商業服務）或 HY-World 2.0（開源，需多張 GPU）。
 - 要**可用鍵盤滑鼠即時操控的互動世界／遊戲畫面**：Matrix-Game（消費級顯卡可跑 4.0）；有 8 卡 NVLink 叢集、要研究引擎＋生成式渲染：StreamRender-H3。
-- 要**從真實場景重建**：要寫實外觀（點雲）用 3DGS for model city；要把房間做成可編輯的 Three.js 幾何，用 3D Model Anything（需 LiDAR iPhone）；重建後要清理、壓縮、發布點雲：SuperSplat。
+- 要**從真實場景重建**：要寫實外觀（點雲）用 3DGS for model city；要把房間做成可編輯的 Three.js 幾何，用 3D Model Anything（需 LiDAR iPhone）；只有**一張照片**、想做小幅鏡頭移動的場景：SHARP（不到一秒；權重限非商業研究）；重建後要清理、壓縮、發布點雲：SuperSplat。
 - 要**網頁上的互動 3D**：見 [🎨 設計 / 前端](../04-設計---前端/) 的網頁 3D（three.js、Anatomy）。
 - 要**做遊戲**：見 [🎮 遊戲引擎 × Agent](../13-遊戲引擎-×-Agent/)。
