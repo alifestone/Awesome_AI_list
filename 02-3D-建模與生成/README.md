@@ -91,6 +91,15 @@ Claude Opus 5 做的瀏覽器太空探索遊戲。收錄重點是 repo 裡的 `b
 - 讓 agent 照 PIPELINE.md 從一張概念圖做出綁好骨、有動畫的大型機械。
 - 參考零件逐一建模、並排比對的做法，提升 agent 做複雜硬表面道具的品質。
 
+### [Scenario for Blender](Scenario-for-Blender.md)
+
+Scenario 官方 Blender 擴充（Blender 5.0+）：在 3D 視窗側欄用 Scenario 雲端生成圖片、影片、3D 網格、PBR 材質、音訊與 360 環境／HDRI，可拿場景截圖或選取的網格當參考；內建本機 MCP server `scenario-blender`，一鍵接 Claude Code、Codex、Cursor。GPL-3.0-or-later；⚠️ 實驗性質，需 Scenario 帳號，生成消耗點數。
+
+可以做到：
+- 生成 PBR 貼圖組並套到指定材質槽，或生成 HDRI／360 全景直接套到 World。
+- 用 Blockout 把一段文字描述變成灰模場景，再用 Render Image／Video 從場景截圖出概念圖或影片。
+- 讓 agent 透過本機 MCP 讀取開著的場景並生成素材放進去（執行任意 Python 預設關閉）。
+
 ## OpenUSD / Omniverse × Agent
 
 ### [Kit USD Agents](Kit-USD-Agents.md)
@@ -259,7 +268,7 @@ Apple 的單目新視角合成模型（ICLR 2026）：一張照片一次前饋�
 ## 怎麼挑
 
 - 要**精確、可製造的工程模型**：FreeCAD MCP、Rhino MCP、MAC，或在 OpenUSD 管線裡用 USD BRep；想讓自己的 agent 一路做到製造檢查、工程圖與送印，用 text-to-cad。
-- 要**讓 AI 操作 Blender**：MCP for Blender 是底層連線，再搭 cc-blender-skill 或 TheLongSilence 的 skill 提升品質；要做**會動、綁好骨的機械或道具**，參考 AnyMachine 的腳本與流程。
+- 要**讓 AI 操作 Blender**：MCP for Blender 是底層連線，再搭 cc-blender-skill 或 TheLongSilence 的 skill 提升品質；要做**會動、綁好骨的機械或道具**，參考 AnyMachine 的腳本與流程；要**在 Blender 裡直接生成貼圖、PBR 材質、HDRI、灰模與渲染圖**（雲端付費），用 Scenario for Blender。
 - 要**在 Omniverse／Isaac Sim 裡用 agent**：Kit USD Agents。
 - 要**從圖片生成單一 3D 資產**：想本機跑、可商用選 TRELLIS.2（注意相依套件授權）或 Stable Fast 3D（最快、顯存需求低）；要 PBR 品質選 Hunyuan3D 2.1（注意地區限制）；要**本機一條龍做到綁骨、會動的遊戲角色**（含 Mac），用 AssetFurnace；不想架 GPU、要 agent 一路做到綁骨動畫，用 Meshy MCP Server 或 Hyper3D。
 - 已經有稠密網格（掃描、重建、生成），要**轉成低面數、布線乾淨的網格**：MeshAnything（非商業、面數上限 1,600），商用可改用 Meshy 的 Smart Topology 或 Stable Fast 3D 的重新網格化。

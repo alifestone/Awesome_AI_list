@@ -40,6 +40,7 @@
     - **[MCP for Blender](https://github.com/ahujasid/mcp-for-blender)** — 社群版 Blender MCP（原 blender-mcp），讓任何 LLM 在執行中的 Blender 裡用提示詞建模與搭場景。
     - **[TheLongSilence](https://github.com/achimala/TheLongSilence)** — Claude Opus 5 做的瀏覽器太空探索遊戲；repo 裡附有 `.claude/skills/blender-hardsurface` 硬表面建模 skill（原清單收錄的應是這個）。
     - **[AnyMachine](https://github.com/apekshik/anymachine)** — 讓 agent（作者用 Claude Code）以 Blender Python 腳本做出真的會動的機械與道具：鉸鏈、腿、軟質物件，每個關節一個 0–1 參數並烘成 glTF action，自動檢查穿模與腳滑；代表作是一支腳本生成的 30 公尺液壓步行機 Stilt。MIT。⚠️ 實驗性質，沒有 API。
+    - **[Scenario for Blender](https://github.com/scenario-labs/blender-plugin)**（[手冊](https://blender.scenario.com/)）— Scenario 官方 Blender 5.0+ 擴充：在視窗內用 Scenario 雲端生成圖片、影片、3D、PBR 材質、音訊、360 環境／HDRI，另有 Blockout（文字 → 灰模）與 Render Image／Video；內建本機 MCP server 給 Claude Code 等 agent。GPL-3.0-or-later，⚠️ 實驗性質，需帳號且生成消耗點數。
 - **OpenUSD / Omniverse × Agent**
     - **[Kit USD Agents](https://github.com/NVIDIA-Omniverse/kit-usd-agents)** — NVIDIA 官方 Chat USD（白話編輯 Omniverse USD 場景）＋ USD／Kit／OmniUI／Isaac Sim 開發用 MCP 伺服器。
 - **AI 生成 3D 資產**
@@ -423,3 +424,4 @@
 - 3D 建模與生成的 3D 重建與高斯點雲區新增 SHARP（Apple 單張照片 → 場景 3DGS，權重僅限非商業研究）。
 - 3D 建模與生成的 AI 生成 3D 資產區新增 AssetFurnace（原 Image to 3D Lab，本機文字／圖片 → 綁骨會動的遊戲角色，App 為 Apache-2.0）。
 - 影片製作的作品與案例區新增 agent-demos（同一 prompt 不同模型／coding agent 的程式化影片、3D 與遊戲產出對照）。
+- 3D 建模與生成的 Blender × Agent 區新增 Scenario for Blender（Scenario 官方 Blender 擴充，視窗內雲端生成圖片／影片／3D／PBR／HDRI，附本機 MCP）。
