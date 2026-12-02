@@ -311,13 +311,22 @@ Claude Opus 5.5 在 Claude Code 裡生成的音樂 MV 原始碼，作者只給�
 - 依類型或技術（Canvas、SVG、Three.js、shader…）找靈感，用 `data/videos.json` 批次篩選。
 - 比較不同人怎麼寫動畫類 prompt。
 
+### [agent-demos](agent-demos.md)
+
+同一份 prompt 一字不改交給不同模型與 coding agent（Claude Code、Codex、Antigravity、Devin），收集完整產出並排比較：23 個「全部用程式碼做」的題目（three.js 場景、程式繪製並配樂的動畫短片、遊戲、Blender／UE5 題目），每個產出附原始碼、成片、agent 筆記與記錄建置時間和環境的 `generation.json`。⚠️ 未附授權檔；多數題目只有 Sonnet 5.6 一個產出。
+
+可以做到：
+- 並排比較 Opus 5.5、Sonnet 5.6、Fable 5.2、GPT-6.2、Gemini 4 Neon 等在同一長任務上的成品（迪士尼世界、泰姬瑪哈陵各有 4 個產出與對照影片）。
+- 拿高難度程式化影片／3D prompt 測自己的 agent。
+- 參考 agent 實際交付的逐幀確定性渲染、擷取與配樂流程。
+
 ## 怎麼挑
 
 - **給主題就要成片**：OpenMontage（功能最全）、MoneyPrinterTurbo（短影音量產）、video-autopilot-kit（重視品管）、OpenDirector（自架網頁工作室、有角色與分鏡）、ViMax（點子／劇本／小說都能轉，偏長片）。
 - **要一個管理劇本、分鏡、素材一致性與生成任務的短劇製作後台**：Jellyfish。
 - **已有劇本，只要分鏡提示詞**：PenShot；要動漫風格的鏡頭，模型可用 [Index-AniSora](Index-AniSora.md)。
 - **有歌要做 MV**：AutoMV（AI 生成畫面與對嘴）；想用程式畫的參考 PDoomVideo。
-- **想找 LLM 寫程式做動畫的範例與 prompt**：Awesome Opus 5.5 Videos（有完整原始碼的範例看 PDoomVideo）。
+- **想找 LLM 寫程式做動畫的範例與 prompt**：Awesome Opus 5.5 Videos（有完整原始碼的範例看 PDoomVideo）；想看**同一份 prompt 不同模型／agent 做出來的差別**，看 agent-demos。
 - **數學、科學解說動畫**：Manim（新手可先用社群版 Manim CE）。
 - **用 Python 腳本批次剪片、疊字幕、做自訂特效**：MoviePy（要最快的處理速度則直接用 ffmpeg-skill）。
 - **產品發表片、動態設計**：HyperFrames、Remotion，或用 Cinetic、onetake 這類 skill 加上導演思維；手上有想模仿的參考片、要量出它的節奏與運鏡再畫新片，用 Moodreel。

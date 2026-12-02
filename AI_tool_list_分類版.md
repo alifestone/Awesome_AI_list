@@ -107,6 +107,7 @@
 - **作品與案例**
     - **[PDoomVideo](https://github.com/JohnHeibel/PDoomVideo)** — Claude Opus 5.5 在 Claude Code 裡生成的音樂 MV 原始碼，可當程式化動畫參考。
     - **[Awesome Opus 5.5 Videos](https://github.com/yihui-dev/awesome-opus5-5-videos)** — 社群用 Claude Opus 5.5 寫程式（Canvas、SVG、Three.js、GSAP、shader）做出的動畫影片清單：703 個 prompt，分動態設計、解說、3D、遊戲四類，每個連回原貼文，418 個可在 Skillry 看重製版對照。MIT。⚠️ 約 3 成 prompt 不完整；只有 prompt、沒有原始碼。
+    - **[agent-demos](https://github.com/RezAIT00/agent-demos)** — 同一份 prompt 原文交給不同模型與 coding agent（Claude Code、Codex、Antigravity、Devin、無工具 API）的產出對照：23 個全程式碼題目（three.js 場景、程式配樂動畫短片、遊戲、Blender／UE5），每個產出附原始碼、成片、agent 筆記與 `generation.json`。⚠️ 未附授權檔；多數題目只有一個產出。
 
 ---
 
@@ -421,3 +422,4 @@
 - 推論與訓練引擎新增 OpenVINO（Intel 官方推論工具組，CPU／Intel GPU／NPU；已做靜態安全檢查）。
 - 3D 建模與生成的 3D 重建與高斯點雲區新增 SHARP（Apple 單張照片 → 場景 3DGS，權重僅限非商業研究）。
 - 3D 建模與生成的 AI 生成 3D 資產區新增 AssetFurnace（原 Image to 3D Lab，本機文字／圖片 → 綁骨會動的遊戲角色，App 為 Apache-2.0）。
+- 影片製作的作品與案例區新增 agent-demos（同一 prompt 不同模型／coding agent 的程式化影片、3D 與遊戲產出對照）。
