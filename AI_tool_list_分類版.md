@@ -50,6 +50,7 @@
     - **[Idol](https://github.com/speridlabs/idol-sdk)**（Speridlabs）— 單張圖片生成最多 1,048,576 個 3D 高斯並補出背面，輸出標準 3DGS `.ply`，峰值約 7.2 GB 顯存；建立在 TripoSplat 上，官方基準勝過 TripoSplat、TRELLIS、LGM（自評）。Apache-2.0。⚠️ 需申請 DINOv3 與 FLUX.2-dev（取 VAE）存取權，後者標示非商業授權；輸出是點雲不是網格。
     - **[Meshy MCP Server](https://github.com/meshy-dev/meshy-mcp-server)** — Meshy 官方 MCP，讓 agent 生成 3D、重新網格化、重新貼圖、綁骨、做動畫與 3D 列印處理（需付費 API）。
     - **[MeshAnything](https://github.com/buaacyw/MeshAnything)**（ICLR 2025；[V2](https://github.com/buaacyw/MeshAnythingV2) 為 ICCV 2025）— 把掃描、重建或生成的稠密網格／點雲轉成像美術手做的低面數網格（V1 最多 800 面、V2 1,600 面），相當於 AI 自動重新拓撲。⚠️ S-Lab 授權，僅限非商業。
+    - **[AssetFurnace](https://github.com/Bingeljell/image-to-3dlab)**（[官網](https://assetfurnace.com)）— 本機開源 3D 資產工作室：文字／圖片 → 參考圖 → 3D（可選 Pixal3D、TRELLIS.2、Hunyuan3D、Stable Fast 3D）→ 減面清理、Pixel Match → 自動綁骨並套 21 種動作，輸出遊戲用 GLB；支援 Apple Silicon、NVIDIA、AMD，附 MCP server。App 為 Apache-2.0，⚠️ 各後端模型授權不同；另有付費雲端版。
 - **世界模型**
     - **[World Labs](https://www.worldlabs.ai/)** — 生成可探索 3D 世界的服務（Marble）。
     - **[HY-World 2.0](https://github.com/Tencent-Hunyuan/HY-World-2.0)** — 騰訊混元 3D 世界模型，文字／圖片生成可走動的 3D 世界，也能從照片影片重建（⚠️ 排除歐盟／英國／南韓）。
@@ -419,3 +420,4 @@
 - 學習資源的課程 / 教材區新增 MIT 6.5940 EfficientML（MIT Han Lab 高效深度學習課程，搭配 llm-awq）。
 - 推論與訓練引擎新增 OpenVINO（Intel 官方推論工具組，CPU／Intel GPU／NPU；已做靜態安全檢查）。
 - 3D 建模與生成的 3D 重建與高斯點雲區新增 SHARP（Apple 單張照片 → 場景 3DGS，權重僅限非商業研究）。
+- 3D 建模與生成的 AI 生成 3D 資產區新增 AssetFurnace（原 Image to 3D Lab，本機文字／圖片 → 綁骨會動的遊戲角色，App 為 Apache-2.0）。

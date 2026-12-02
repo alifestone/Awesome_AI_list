@@ -171,6 +171,15 @@ ICLR 2025 論文的官方實作（V2 為 ICCV 2025）：用自迴歸 Transformer
 - 串在 Rodin 等生成器後面，從文字／圖片一路得到低面數模型。
 - 研究網格 token 化與自迴歸網格生成（V2 附訓練程式碼）。
 
+### [AssetFurnace](AssetFurnace.md)
+
+本機跑的開源 3D 資產工作室（原名 Image to 3D Lab）：一句話、一張圖或現成模型進去，自動生成參考圖、3D 模型、減面清理、綁骨並套動作，輸出可進 Godot／Unity／Unreal／Blender 的 GLB。後端可選 Pixal3D、TRELLIS.2、Hunyuan3D、Stable Fast 3D，特別支援 Apple Silicon，也能跑 NVIDIA 與 AMD（ROCm）。App 為 Apache-2.0（⚠️ 各後端模型授權不同，例如 Hunyuan3D 排除歐盟／英國／南韓）；另有付費雲端版。
+
+可以做到：
+- 從一句話做出綁好骨、帶 21 種動作預設的人形角色，可匯出 Unity Humanoid 骨骼或 Roblox 模型。
+- Pixel Match 把原圖像素投影回減面後的模型，文字與臉保持清楚；一張道具圖拆成九個帶 LOD 的道具。
+- 附 MCP server，讓 Claude Code、Codex 等 agent 生成、檢查、調整資產。
+
 ## 世界模型
 
 ### [World Labs](World-Labs.md)
@@ -252,7 +261,7 @@ Apple 的單目新視角合成模型（ICLR 2026）：一張照片一次前饋�
 - 要**精確、可製造的工程模型**：FreeCAD MCP、Rhino MCP、MAC，或在 OpenUSD 管線裡用 USD BRep；想讓自己的 agent 一路做到製造檢查、工程圖與送印，用 text-to-cad。
 - 要**讓 AI 操作 Blender**：MCP for Blender 是底層連線，再搭 cc-blender-skill 或 TheLongSilence 的 skill 提升品質；要做**會動、綁好骨的機械或道具**，參考 AnyMachine 的腳本與流程。
 - 要**在 Omniverse／Isaac Sim 裡用 agent**：Kit USD Agents。
-- 要**從圖片生成單一 3D 資產**：想本機跑、可商用選 TRELLIS.2（注意相依套件授權）或 Stable Fast 3D（最快、顯存需求低）；要 PBR 品質選 Hunyuan3D 2.1（注意地區限制）；不想架 GPU、要 agent 一路做到綁骨動畫，用 Meshy MCP Server 或 Hyper3D。
+- 要**從圖片生成單一 3D 資產**：想本機跑、可商用選 TRELLIS.2（注意相依套件授權）或 Stable Fast 3D（最快、顯存需求低）；要 PBR 品質選 Hunyuan3D 2.1（注意地區限制）；要**本機一條龍做到綁骨、會動的遊戲角色**（含 Mac），用 AssetFurnace；不想架 GPU、要 agent 一路做到綁骨動畫，用 Meshy MCP Server 或 Hyper3D。
 - 已經有稠密網格（掃描、重建、生成），要**轉成低面數、布線乾淨的網格**：MeshAnything（非商業、面數上限 1,600），商用可改用 Meshy 的 Smart Topology 或 Stable Fast 3D 的重新網格化。
 - 要**單圖直接生成 3D 高斯點雲**（不是網格）：Idol（約 8 GB 顯存；注意相依編碼器的授權），生成後可用 SuperSplat 清理與發布。
 - 要**整個可探索場景**：World Labs（商業服務）或 HY-World 2.0（開源，需多張 GPU）。
