@@ -62,6 +62,28 @@
 - ⚠️ **生成要付費**：需要有 API 權限的 Scenario 帳號，每次生成與提示詞輔助都消耗 Creative Units；費用依模型、參數、參考而定，按 Generate 前會顯示估價。官方提到失敗的生成任務會退點。
 - 各生成模型（Seedance、Minimax、Wan 等第三方模型）的使用條款依 Scenario 平台而定，本次未逐一查證。
 
+### Scenario 平台本身包含什麼
+
+擴充只是 Scenario 平台的其中一個入口。平台內容如下（2026-12-02 查自官網首頁、定價頁、說明中心與 API 文件首頁）：
+
+- **生成**：圖片（生成、編輯、放大、拆圖層、去背、轉向量、無縫貼圖、天空盒）、影片（分鏡出鏡頭、換風格、延長、首尾幀、放大、重新裁切、對嘴）、3D（單圖 → 有貼圖的模型 → 自動綁骨，可輸出 GLB／OBJ／FBX／STL／VOX 附 PBR 貼圖）、音訊（音效、音樂、語音）。
+- **自訂模型**：上傳 10–30 張圖訓練風格，或 5–15 張訓練角色／物件，約 30 分鐘到數小時完成；可合併多個 LoRA。
+- **Nodes／Agents**：在畫布上用節點串模型與工具，再發布成 app 或 workflow；Node Agent 依需求描述自動建節點圖，Genie 是 app 內助手。
+- **API／MCP**：REST API 附 TypeScript、Python SDK（生成、素材、訓練、webhook）；雲端 MCP（mcp.scenario.com）可接 Claude Code、Codex、Cursor；另有開源 skills 讓 agent 操作 Blender、Maya、ZBrush、Unreal、Unity。
+- **模型**：官方寫「750+ 模型、50+ 家供應商」，包括 Google、OpenAI、ByteDance、快手、Runway、ElevenLabs、BFL、Luma、MiniMax、阿里巴巴、騰訊、Meshy、Tripo、Ideogram、xAI 等，另有 Scenario 自家放大與綁骨模型。清單常變動。
+
+| 方案 | 每月點數 | 月繳 | 重點 |
+| --- | --- | --- | --- |
+| 免費 | 每日 50 點 | $0 | 產出僅限個人與試用，不能商用 |
+| Starter | 1,500 | $15 | 所有模型、單人、50 GB；不能訓練模型 |
+| Pro | 5,000 | $45 | 可訓練自訂模型、優先佇列、慢速生成不限量、500 GB |
+| Max | 10,000 | $75 | 最多 5 人工作區、團隊協作、可訓練編輯模型、1 TB |
+| Enterprise | 依需求 | 洽談 | 人數不限、依用量計價、SSO/SAML、SOC 2、稽核紀錄、預算上限、模型白名單、浮水印、IP 偵測 |
+
+- 年繳約省 33%。點數依模型與輸出設定扣，不能累積到下個月，可加購；官網未列每點折合多少錢。
+- 付費方案都含完整商用授權，產出歸使用者所有；生成內容、模型與上傳檔預設只有自己的組織看得到，但提示詞與輸入會交給託管和模型供應商處理（清單見 trust.scenario.com）。
+- ⚠️ 只有 Enterprise 在合約中保證內容不拿去訓練模型；Starter／Pro／Max 是否會被拿去訓練，本次讀到的頁面沒有寫。服務條款與隱私政策本次未讀，商用前請自行確認。
+
 ## 限制與注意事項
 
 - 官方標示 **Experimental**，並要求使用前先讀 [Known limitations](https://github.com/scenario-labs/blender-plugin/blob/main/docs/KNOWN_LIMITATIONS.md)；該文件明說無頭測試通過不代表實機生成與所有桌面流程都驗收過，曾有 macOS 背景 SQLite 讀取當掉的紀錄。
@@ -81,3 +103,5 @@
 - https://github.com/scenario-labs/blender-plugin （README）
 - https://github.com/scenario-labs/blender-plugin/blob/main/docs/KNOWN_LIMITATIONS.md
 - https://api.github.com/repos/scenario-labs/blender-plugin （repo 中繼資料、最新 release）
+- https://www.scenario.com/ 、https://www.scenario.com/pricing （平台功能、模型、方案與價格）
+- https://help.scenario.com/ 、https://docs.scenario.com/ （說明中心分類、API 文件首頁）
