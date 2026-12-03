@@ -102,7 +102,7 @@ python3 $S/render.py talk.mp4 --template tiktok --cues cues.txt
 
 - 同作者生態系：`video-production-agent`、`AI-video-production-OS`、`video-editing-skill`、`audio-production-skill`、`media-analysis-skill`、`transcription-skill`、`subtitle-skill` 等（README 列出，未逐一查證內容）
 - [claude-video（/watch）](claude-video（-watch）.md)：讓 agent「看」影片
-- [video-autopilot-kit](video-autopilot-kit.md)：同樣以 ffmpeg 做 QA 的短影音框架
+- [video-autopilot-kit](video-autopilot-kit.md)：曾以 ffmpeg 做 QA 的短影音框架（已退休，改用 Editkin）
 
 ## 資料來源
 

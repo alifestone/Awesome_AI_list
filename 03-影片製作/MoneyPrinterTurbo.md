@@ -103,7 +103,7 @@ docker compose -f docker-compose.release.yml up
 ## 相關工具
 
 - [OpenMontage](OpenMontage.md)：更完整的多 pipeline agentic 影片製作系統
-- [video-autopilot-kit](video-autopilot-kit.md)：偏向頻道經營方法論的短影音框架
+- [video-autopilot-kit](video-autopilot-kit.md)：偏向頻道經營方法論的短影音框架（已退休，改用 Editkin）
 - Edge TTS、faster-whisper、Pexels／Pixabay API、FFmpeg
 
 ## 資料來源

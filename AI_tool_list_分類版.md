@@ -71,7 +71,7 @@
 - **Agent 影片製作系統（從主題到成片）**
     - **[OpenMontage](https://github.com/calesthio/OpenMontage)** — 開源 agentic 影片製作系統，把 Claude Code / Cursor 變成影片工作室；多條 pipeline（解說動畫、預告片、紀錄片、Podcast 剪片、多語配音…），可接本地 ComfyUI。AGPL-3.0。
     - **[MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo/blob/main/README-en.md)** — 輸入主題，自動產生文案、素材、字幕、配音與背景音樂的短影音生成器。
-    - **[video-autopilot-kit](https://github.com/Hao0321/video-autopilot-kit)** — YouTube／短影音自動化框架（繁中文件）：長片、Shorts、訪談三條產線，ffmpeg QA，問卷式填入自己頻道的設定。
+    - **[video-autopilot-kit](https://github.com/Hao0321/video-autopilot-kit)** — **（已退休，改用 [Editkin](https://github.com/Hao0321/Editkin/releases/latest)）** YouTube／短影音自動化框架（繁中文件）：長片、Shorts、訪談三條產線，ffmpeg QA。v0.29.0 已移除所有程式。
     - **[AI video drama platform](https://github.com/dc-tw/ai-video-drama-platform)** — 非常早期的 AI 短劇實驗專案：故事大綱 → LLM 結構化分鏡 → ComfyUI 產圖 → FFmpeg 合成，目前只是後端骨架。⚠️ 未附授權檔。
     - **[OpenDirector](https://github.com/seme-org/open-director)** — 自架的 AI 影片工作室：一句話 → 9 個 agent 產出故事、分鏡、角色、配音與配樂並渲染；另有批次量產短影音模式。Docker 部署。LGPL-3.0。
     - **[AutoMV](https://github.com/multimodal-art-projection/AutoMV)**（M-A-P，arXiv 2512.12196）— 輸入整首歌生成長篇 MV 的多 agent 系統：音樂分析 → 編劇／導演 agent → 關鍵幀與影片生成（含對嘴）→ 驗證。依賴豆包、即夢、Gemini 等 API。Apache-2.0。

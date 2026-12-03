@@ -22,14 +22,13 @@
 - 從關鍵字快速做出含配音與字幕的草稿，再人工微調。
 - 透過 API、CLI 或 WebUI 接進 n8n 等自動化流程批次生成。
 
-### [video-autopilot-kit](video-autopilot-kit.md)
+### [video-autopilot-kit](video-autopilot-kit.md)（已退休）
 
-從實戰頻道抽出來的 YouTube／短影音自動化框架（繁中文件）：方法論、用程式擋下不合格剪法的「機械閘門」，以及素材處理與 QA 工具。MIT。
+**2026-11-19 已退休**，v0.29.0 拿掉了所有程式，只剩退休公告。原本是從實戰頻道抽出來的 YouTube／短影音自動化框架，後期改成 Editkin 的 agent 剪輯規則；作者建議改用 [Editkin](https://github.com/Hao0321/Editkin/releases/latest)（免費可商用、閉源的本機剪輯器，可讓 Claude Code、Codex 透過 MCP 剪片）。MIT。
 
 可以做到：
-- 經營長片、Shorts、訪談三種頻道，把剪輯規範和品質檢查自動化。
-- 發布前自動擋下片長、字幕、沒有來源的數據等常見錯誤。
-- 透過問卷把模板填成自己頻道的設定。
+- 照條目裡的步驟移除舊的 `video-autopilot` skill，把舊專案移到 Editkin。
+- 翻舊版 Release 參考短影音品管閘門的設計（不再維護）。
 
 ### [AI video drama platform](AI-video-drama-platform.md)
 
@@ -322,7 +321,7 @@ Claude Opus 5.5 在 Claude Code 裡生成的音樂 MV 原始碼，作者只給�
 
 ## 怎麼挑
 
-- **給主題就要成片**：OpenMontage（功能最全）、MoneyPrinterTurbo（短影音量產）、video-autopilot-kit（重視品管）、OpenDirector（自架網頁工作室、有角色與分鏡）、ViMax（點子／劇本／小說都能轉，偏長片）。
+- **給主題就要成片**：OpenMontage（功能最全）、MoneyPrinterTurbo（短影音量產）、OpenDirector（自架網頁工作室、有角色與分鏡）、ViMax（點子／劇本／小說都能轉，偏長片）。
 - **要一個管理劇本、分鏡、素材一致性與生成任務的短劇製作後台**：Jellyfish。
 - **已有劇本，只要分鏡提示詞**：PenShot；要動漫風格的鏡頭，模型可用 [Index-AniSora](Index-AniSora.md)。
 - **有歌要做 MV**：AutoMV（AI 生成畫面與對嘴）；想用程式畫的參考 PDoomVideo。

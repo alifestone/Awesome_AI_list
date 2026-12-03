@@ -1,109 +1,84 @@
-# video-autopilot-kit
+# video-autopilot-kit（已退休）
 
 - **分類**：影片製作 / Agent 影片製作系統（從主題到成片）
 - **連結**：https://github.com/Hao0321/video-autopilot-kit
+- **後繼工具**：[Editkin](https://github.com/Hao0321/Editkin/releases/latest)
+
+> **專案狀態（2026-12-03 查證）**：作者宣布 Video Autopilot（VA）已在 **2026-11-19 退休**，不再更新。2026-12-02 發布的 v0.29.0 是「退休版」，移除了所有程式（Python、MCP 伺服器、工作流程合約、知識庫、範本），只留說明文件、CHANGELOG，以及一個「退休公告」版的 `video-autopilot` skill。GitHub 描述改為「Retired — use Editkin」。作者建議改用 Editkin 剪片，並刪掉電腦裡的 `video-autopilot` skill，免得 AI 繼續呼叫它。repo 沒有封存，舊版（v0.28.1 和更早）的標籤與 Release 仍可下載，但不再維護、不修問題，也不建議再用。
 
 ## 原清單說明
 
 YouTube／短影音自動化框架（繁中文件）：長片、Shorts、訪談三條產線，ffmpeg QA，問卷式填入自己頻道的設定。
 
-> **查證結果**：與 README 相符（README 以繁體中文撰寫，三條產線、ffmpeg QA、`SETUP.md` 問卷都有）。補充一點：GitHub 描述仍寫「CapCut JSON + ffmpeg tooling」，但 README 的現行版本（v0.23.0）已改成以 **Editkin `edit-plan/v4`** 作為唯一的剪輯執行契約。舊的 GUI 與草稿 JSON 流程只保留作為效能比較用的歷史紀錄。
+> **查證結果**：這段描述的是退休前的版本（查證時為 v0.23.0）。現行的 v0.29.0 已經沒有任何可執行的程式，以上功能都不存在了。
 
 ## 概述
 
-video-autopilot-kit 是 Hao0321 Studio 從自己的實戰創作系統中抽出來的開源框架，用於 YouTube 與短影音自動化。它提供三樣東西：
+video-autopilot-kit 原本是 Hao0321 Studio 從自己的實戰創作系統中抽出來的開源框架，用於 YouTube 與短影音自動化，提供方法論與知識庫、用程式擋下不合格剪法的「機械閘門」，以及素材處理與 QA 工具。後期（v0.23 起）它改成 Editkin 的「agent 端剪輯規則」：AI agent 讀 Kit、檢查素材，再透過 Editkin 的本機 MCP 工具準備、審核、套用與輸出可編輯的 `edit-plan/v4` 剪輯計畫。
 
-- 方法論與知識庫。
-- 「機械閘門」，用程式規則擋下不合格的剪法或腳本。
-- 可重現的素材處理與 QA 工具。
+現在這部分已整合進 Editkin 本身，Kit 只剩退休公告。查詢當下（2026-12-03）約 2.4k 顆星。
 
-使用者透過 `SETUP.md` 回答關於**自己頻道**的問題，把模板填成自己的設定檔。repo 強調不含任何人的私人數據。查詢當下（2026-10-13）約 2.2k 顆星，README 標示的現行版本為 v0.23.0（架構 7.0）。
+## 改用 Editkin
 
-## 核心功能／特色
+Editkin 是 Hao0321 的本機影片剪輯器，有可修改的時間軸、共用的 EditGraph，以及讓 AI 工具操作剪輯的結構化 MCP 指令。
 
-- **三條同構的產線**，每一條都是「知識層 → 機械閘門 → 一鍵驅動」：
+- **取得方式**：到 [Releases](https://github.com/Hao0321/Editkin/releases/latest) 下載安裝檔（Windows x64、macOS 12.5 以上 universal）。查證時最新版是 0.33.0（2026-12-02）。安裝檔**沒有數位簽章，也沒有 Apple 公證**，Windows SmartScreen 與 macOS Gatekeeper 會攔下，要手動放行。
+- **授權**：0.16.0 起是**免費、可永久商用的閉源軟體**。GitHub 上的原始碼停在 0.15.0-preview.20261029（GPL-3.0-or-later），之後不再更新，留給想自己 fork 的人。
+- **讓 AI 剪片**：打開 Editkin，按「讓 AI 幫我剪片」（舊版叫「連接 AI 助手」），選 Claude Code、Codex 等 AI，照畫面設定，再重開 AI 或開新對話，直接跟 AI 說想剪什麼。網頁版的聊天 AI 不能用。
+- **功能（依 0.33.0 release notes）**：自動字幕（本機語音辨識）、字幕位置與部分上色、片段變速、調色節點與 LUT、框選霧化遮臉或車牌並追蹤、長片切短片、批次自動剪輯、Shorts。
+- **網頁版**：原始碼可以 build 出瀏覽器版介面，能匯入、預覽與編輯時間軸，但不能輸出影片，也不會自動存檔；語音辨識等自動流程要用桌面版。
 
-  | 產線 | 閘門 | 驅動 |
-  |---|---|---|
-  | 教學長片 | `plan_gate` → `script_gate`（觀眾語言、節奏）→ `delivery_qa` | `src/longform_maker/` |
-  | 直式 Shorts | `shorts_gate.py`，九條結構與字幕規則；片長帶依平台區分 | `shorts_autopilot.py`：`scan` → `build` |
-  | 線上訪談 | `interview_gate.py`，沒有來源的來賓數據不上鏡 | `interview_autopilot.py`：`invite` → `plan`（產出 7 件套）→ `build` |
+## 舊使用者怎麼處理
 
-- **統一濾鏡庫**：38 組調色、動態、轉場、主體濾鏡，由長片、Shorts、Reels 共用。規則包括：調色只能套用一次，而且必須在字幕之前；轉場必須有剪輯動機。
-- **Editor 中立的 QA**（`media_delivery_qa.py`）：頻閃、無聲空檔、字幕同步、全幀掃描、音訊與音畫同步、字幕斷句、BGM 覆蓋率。
-- **競品拆解**（`teardown.py`）：把別人的直式短片拆成數字，例如剪輯速度、剪點間距分布、換句速率、LUFS。OCR 為選配。
-- **經營層**：`channel_tracker.py`（D2／D7／D28 成效快照排程）、`system_health.py`（一鍵健康檢查）。
-- **知識庫**：`knowledge/` 收錄 Shorts、演算法、AI 內容合規、腳本留存等方法論，規則是「沒有出處就不給數字」。
-- **安全自動更新**：檢查 semver，以 SHA-256 驗證 release 包與每個檔案，可以 rollback。個人資料（`config.py`、`profiles/`、`videos/` 等）不會被覆蓋，也不會進入公開包。
+- **舊專案**：v0.25.0 以後經由 Editkin 剪的片，專案存在 Editkin 裡，用「開啟專案」就能繼續改。v0.25.0 以前用 Python 直接輸出的片沒有可再編輯的專案檔，要把素材放進 Editkin 重剪。素材和成片都留在原資料夾，移除 VA 不會動到。
+- **移除（用 `install_or_upgrade.py` 安裝的人）**：在 Kit 資料夾跑一次更新，程式會被移除並備份到 `.video-autopilot/backups`，Codex 的 skill 換成退休公告；`videos/`、`profiles/`、`config.py` 不會動。
 
-## 技術架構或運作原理
+  ```bash
+  python install_or_upgrade.py --install-root . --apply --install-skill
+  ```
 
-- 唯一的剪輯執行契約是 Editkin v4：素材證據 → plan → audit → atomic apply → render，可續跑的 DAG 會記錄 receipts。Python 與 ffmpeg 只是跨平台的素材分析、正規化與 QA 支援層。
-- Editkin 是什麼工具、在哪裡取得，README 沒有說明，網路搜尋也找不到公開資料，**資料不足**。
-- 閘門共用 `gate_core.py` 外殼，自訂閘門只需 import 三個函式。
-- `src/platform_compat.py` 會自動偵測 Mac／Linux 的系統路徑與中日韓字型。
+  設了排程自動更新（`release_manager.py auto`）的人，下次自動更新時也會換成退休版，但不會動 skill 資料夾，要自己刪。
+- **手動移除**：刪掉 `video-autopilot` skill 資料夾，再重開 AI。Claude Code 在 `~/.claude/skills/video-autopilot/`（或專案的 `.claude/skills/video-autopilot/`），Codex 在 `~/.codex/skills/video-autopilot/`（有設 `CODEX_HOME` 則在其下）。
+- 設過環境變數 `EDITKIN_VIDEO_AUTOPILOT_SKILL`，或在 `editkin` 的 MCP 設定加過 `EDITKIN_MCP_PROFILE=va` 的人，要把它們刪掉，再到 Editkin 重新連一次 AI。
 
-## 安裝與使用方式
+## 退休前的功能（僅供參考）
 
-```bash
-# 自包含的示範，不需要真實素材
-python examples/01_vertical_short.py   # 合成素材 → 1080x1920 直式 Short（需要 ffmpeg）
-python examples/04_shorts_gate.py      # Shorts 閘門示範，純 Python
-python examples/05_interview_plan.py   # 訪談閘門示範，純 Python
-python examples/06_teardown.py         # 競品拆解數學，純 Python
+退休前的版本（約 v0.23–v0.28）提供：
 
-# 安裝或從舊版升級（macOS／Linux）
-curl -fLO https://github.com/Hao0321/video-autopilot-kit/releases/latest/download/install_or_upgrade.py
-python3 install_or_upgrade.py --install-root . --check
-python3 install_or_upgrade.py --install-root . --apply --install-skill
+- 教學長片、直式 Shorts、線上訪談三條產線，各自有「知識層 → 機械閘門 → 一鍵驅動」。
+- 38 組調色、動態、轉場濾鏡的統一濾鏡庫。
+- Editor 中立的 QA（頻閃、無聲空檔、字幕同步、音畫同步、BGM 覆蓋率等）。
+- 競品短片拆解（剪輯速度、剪點間距、LUFS）、頻道成效追蹤、健康檢查。
+- 「沒有出處就不給數字」的繁中創作方法論知識庫。
 
-# 濾鏡庫
-python src/filter_runtime.py list
-python src/filter_runtime.py apply input.mp4 output.mp4 --preset vlog_bright_clean
-
-# 健康檢查
-python src/system_health.py --quick
-```
-
-上手流程：
-
-1. 讀 `SETUP.md`，把 `templates/*.template.md` 填成 `profiles/*.md`。也可以把 repo 交給 Claude 或 ChatGPT，請它照著問卷問你問題。
-2. 執行 `cp config.example.py config.py`，填入路徑。
-3. 用 `python scripts/hao_autopilot.py workflow ...` 建立 run。
-
-需求：
-
-- Python 3.9 以上、ffmpeg／ffprobe。
-- 完整媒體功能需執行 `pip install -r requirements-media.txt`（Pillow、numpy、opencv-contrib-python-headless）。
+這些在 v0.29.0 都已移除，只能從舊 Release 取得，而且不再維護。
 
 ## 適用情境
 
-- 經營 YouTube 教學頻道、Shorts、Reels 或訪談節目，想把剪輯規範與品質檢查自動化。
-- 想用「機械閘門」在發布前擋下常見錯誤，例如片長、字幕、沒有來源的數據。
-- 想量化分析競品短片的節奏。
-- 想參考繁體中文的創作方法論與 AI 內容合規清單。
+- **曾經裝過 VA 的人**：照上面步驟移除 skill，改用 Editkin。
+- **想找讓 AI agent 操作時間軸剪片的工具**：直接看 Editkin，不要再裝這個 Kit。
+- **想研究短影音品管閘門的設計**：可以翻舊版 Release 的原始碼與知識庫，但不要拿來正式使用。
 
 ## 授權與成本
 
-- **授權**：MIT。README 寫明保留標註即可自由使用、修改與商用。
-- **成本**：框架本身免費。OCR 等選配套件也是免費開源。Editkin 執行環境的取得方式與費用，**資料不足**。
+- **Kit**：MIT，免費。
+- **Editkin**：0.16.0 起免費、可商用，但閉源；0.15.0-preview 以前的原始碼是 GPL-3.0-or-later。
 
 ## 限制與注意事項
 
-- 閘門中的門檻數字（Shorts 片長帶、首刀秒數等）都是**範例校準值**，README 要求用自己的 3–5 支影片重新計算。
-- 腳本閘門的詞表出貨時是空的，需要從自己的逐字稿整理。
-- 可編輯時間軸的實際剪輯，依賴 Editkin 的 structured tool 環境，支援範圍依 Editkin 的 release 而定。這部分的公開資訊不足。
-- OCR 只讀得動燒錄字幕。README 指出它讀實景招牌的準確率約為 0，而且讀錯時信心值仍有 0.85–0.92，所以不可以用來自動產生自己影片的品名或價格字幕。
-- 重大或不相容的版本不會自動升級，第一次採用舊資料夾時，必須明確執行 `--apply`。
+- Kit 已退休，現行版本沒有任何可執行的程式；舊版不修問題。
+- Editkin 安裝檔未簽章、未公證，安裝時要手動略過系統警告；請只從官方 Releases 下載。
+- Editkin 現行版本是閉源，GitHub 原始碼凍結在 0.15.0-preview，與實際發布的版本差距會越來越大。
+- Editkin 的部分功能仍在實機驗證中，例如 release notes 寫明 Intel／AMD 顯示卡的硬體解碼尚待實機測試。
 
 ## 相關工具
 
 - [ffmpeg-skill](ffmpeg-skill.md)：本地 FFmpeg 剪輯 agent skill
 - [MoneyPrinterTurbo](MoneyPrinterTurbo.md)、[OpenMontage](OpenMontage.md)：從主題到成片的自動化系統
-- CapCut（GitHub 描述中提及的舊流程）、RapidOCR、OpenCC
 
 ## 資料來源
 
-- https://github.com/Hao0321/video-autopilot-kit （README，以 GitHub API 取得原文）
-- https://api.github.com/repos/Hao0321/video-autopilot-kit （repo 中繼資料：描述、星數、MIT 授權）
-- WebSearch「Editkin video editing structured tool edit-plan」（找不到 Editkin 的公開資料）
+- https://github.com/Hao0321/video-autopilot-kit （README 退休公告、commit 紀錄，以 GitHub API 取得）
+- https://api.github.com/repos/Hao0321/video-autopilot-kit （repo 中繼資料：描述、星數、MIT 授權、未封存）
+- https://github.com/Hao0321/Editkin （README、README.zh-TW：授權變更公告、MCP 整合、網頁版限制）
+- https://github.com/Hao0321/Editkin/releases （0.33.0 release notes：平台、簽章狀態、功能）
