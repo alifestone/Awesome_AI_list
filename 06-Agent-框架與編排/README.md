@@ -180,6 +180,17 @@ Claude Code 外掛，用一個 `/work-mode` 指令切換 session 的工作模式
 
 ⚠️ Fork 一定公開，而個人資料會寫進受版本控制的檔案，自用請建私人 repo；agent 會讀不受信任的職缺內容，寄出前請自己檢查。
 
+### [HireReady](HireReady.md)
+
+給 Codex、Claude Code、Gemini CLI、Grok Build 與網頁版 Claude／Gemini／Grok 用的履歷評測 skill：把你的履歷和同職涯階段的公開同儕（至少 50 人才給百分位）及現有職缺比較，跑本機 ATS 解析檢查，產出雙分頁 HTML 報告（市場評估、逐條 bullet 審查），再一次一題追問你實際做了什麼來改寫，隨時可匯出可編輯的 Word 履歷。只改措辭與取捨、不捏造經歷，也不建議去做新專案。
+
+可以做到：
+- 了解履歷在同階段求職者中的大致位置與根據，以及履歷是低估還是高估了你。
+- 透過追問把平淡的 bullet 改寫成有 ownership、方法與成果的版本，每條都先讓你確認。
+- 投遞前在本機檢查 PDF／Word 的文字層與閱讀順序能否被 ATS 正確解析。
+
+⚠️ 2026-11-30 才建立的個人專案，repo 沒有授權檔；報告的同儕資料庫會列出公開找到的真實人名與來源，分享前請留意。
+
 ### [PaperOrchestra](PaperOrchestra.md)
 
 Google Cloud AI Research 的多 agent 論文寫作框架：大綱、文獻回顧、分節撰寫、修潤、畫圖各由專門 agent 負責，把點子文件與實驗紀錄轉成套用會議模板（內建 CVPR、ICLR）的 LaTeX 稿件，文獻透過 Semantic Scholar 搜尋整合；附 Streamlit 介面與自動評測腳本。預設用 Gemini 3.1 Pro。Apache-2.0。
@@ -238,7 +249,7 @@ LLM 應用的評測、回歸測試與紅隊工具：用 YAML 定義 prompt、模
 - **寫 LLM 應用程式**：要自動最佳化品質用 DSPy，要多角色協作用 CrewAI，要語音即時對話用 Pipecat；想讓 coding agent 把維運、稽核等重複工作做成可版控、可重跑的 workflow 用 Swamp（需註冊帳號）。
 - **寫程式的 agent**：在 IDE 裡逐步審核用 Cline；想讓 agent 常駐 GitHub repo（或飛書群）、由團隊 @ 它派工並開 PR 用 dsh-superagent（研究原型）。
 - **替 Claude Code 等 agent 加能力**：多模型審查用 Claude Octopus；從調查到驗證的固定工作流程用 pstack；現成角色用 agency-agents；用 Claude Code 做遊戲見 [🎮 遊戲引擎 × Agent](../13-遊戲引擎-×-Agent/) 的 Claude Code Game Studios；自己做 skill 並在發布前做安全審查用 yao-meta-skill；降低 agent 在常用 repo 的 token 成本用 TokenEconomizer；讓 agent 有系統地整理 AI 生成的程式碼、追一個品質分數用 desloppify；想要輕量、可自行修改的「先追問對齊 → spec → TDD → 審查」工程紀律用 Matt Pocock Skills；同樣的流程想自動套用、讓 agent 照計畫長時間自主開發用 Superpowers；想一次裝齊大量 agent、skill、語言規範、記憶與資安掃描用 ECC（記得挑選安裝）；想切換做事節奏（少問一點自己跑完、把批次工作外包、收尾整理決策）用 claude-work-mode。
-- **用 Claude Code 跑求職流程**（找職缺、客製 CV 與求職信、面試準備）：AI Job Search。
+- **用 Claude Code 跑求職流程**（找職缺、客製 CV 與求職信、面試準備）：AI Job Search；只想評測並修改一份履歷（同儕比較、ATS 檢查、逐條追問改寫、匯出 Word），且想用 Codex、Gemini 或網頁版：HireReady。
 - **把研究點子與實驗紀錄寫成 LaTeX 論文初稿**（含文獻回顧與圖表）：PaperOrchestra。
 - **研究某個人、公司或話題最近 30 天的社群動態**（Reddit、X、YouTube、HN、Polymarket 等）：last30days。
 - **把 YouTube、Podcast、文章、會議記錄變成格式固定的摘要或筆記**，或想要一套現成 prompt 範本庫：Fabric。
