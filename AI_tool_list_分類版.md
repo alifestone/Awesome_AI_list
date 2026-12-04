@@ -292,6 +292,7 @@
     - **[AI Engineering from Scratch](https://github.com/rohitg00/ai-engineering-from-scratch)**（Rohit Ghumare）— 542 堂課、20 個階段的開源 AI 工程課程：數學、ML、深度學習、Transformer、從零做 LLM，到 MCP、agent、多 agent 與上線；每堂課從原始數學寫起再用框架重做，並產出可重用的 skill／MCP server。可用 `npx skills add` 讓 coding agent 當家教，另有六冊電子書（課文英文，README 有繁中；MIT）。
     - **[AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners)**（Microsoft）— 18 堂 AI agent 入門課：工具呼叫、Agentic RAG、規劃、多 agent、MCP／A2A、context engineering、記憶、電腦操作 agent、本機 agent 與安全；每堂有課文、Python notebook，前 13 堂附影片，含繁體中文翻譯。MIT。⚠️ 範例用 Microsoft Agent Framework＋Azure Foundry，多數需 Azure 帳號。
     - **[MIT 6.5940 EfficientML](https://hanlab.mit.edu/courses/2026-fall-65940)**（MIT Han Lab，Song Han）— 2026 秋季「TinyML and Efficient AI Computing」課程：剪枝、量化、NAS、蒸餾、MCUNet／TinyEngine，再到 LLM 量化與部署、後訓練、長 context、ViT、擴散模型、分散式訓練；錄影與投影片公開，lab 多為 Colab。搭配 [llm-awq](https://github.com/mit-han-lab/llm-awq)（AWQ 4-bit 量化與 TinyChat 官方實作，MIT）。⚠️ 課程材料未標示開放授權；需計算機結構與 ML 基礎。
+    - **[Hugging Face Diffusion Models Course](https://github.com/huggingface/diffusion-models-class)**（Jonathan Whitaker、Lewis Tunstall）— Hugging Face 官方免費擴散模型課，4 個單元：從零實作擴散模型、用 🤗 Diffusers 微調與 guidance、拆解 Stable Diffusion（VAE、CLIP 文字編碼、UNet、CFG）、DDIM inversion 與音訊擴散；每單元附 Colab notebook，另有 DreamBooth hackathon notebook。線上版在 [Hugging Face Learn](https://huggingface.co/learn/diffusion-course/unit0/1)。Apache-2.0，英文（社群有簡中、日、韓譯本），無證書。⚠️ 內容停在 2022–2023 的 SD 1.x／2.x，沒有 SDXL、DiT、FLUX；部分 SD 2.x checkpoint 已從 Hub 下架、notebook 未鎖套件版本。
 - **學習工具**
     - **[PaperRead](https://github.com/YuriyLin/PaperRead)** — 以繁體中文閱讀學術論文的研究工作區：論文探索、待讀看板、摘要、閱讀路徑、心智圖與 PDF 對照精讀；支援雲端與本地模型。MIT。
     - **[LearnHarness](https://github.com/amosblomqvist/learnharness)** — 用 AI agent 當家教的桌面 app：先探測你的程度、畫出依賴圖再一步步教，另開練習 session 出變化題；作答時可寫下推理供 agent 調整，教過的內容存成跨 session 的知識圖譜；可附 PDF 讓 agent 裁圖標註。模型自備（API、ChatGPT／Copilot／Grok 訂閱、Claude Code CLI、本地 OpenAI 相容端點），資料存本機。macOS／Windows／Linux。AGPL-3.0。
@@ -428,3 +429,4 @@
 - 影片製作的作品與案例區新增 agent-demos（同一 prompt 不同模型／coding agent 的程式化影片、3D 與遊戲產出對照）。
 - 3D 建模與生成的 Blender × Agent 區新增 Scenario for Blender（Scenario 官方 Blender 擴充，視窗內雲端生成圖片／影片／3D／PBR／HDRI，附本機 MCP）。
 - 3D 建模與生成的 AI 生成 3D 資產區新增 img2threejs（coding agent skill，一張參考圖 → 純程式碼、可動畫的 Three.js 模型）。
+- 學習資源的課程 / 教材區新增 Hugging Face Diffusion Models Course（官方擴散模型與 Stable Diffusion 入門課，內容停在 2022–2023）。

@@ -94,6 +94,15 @@ MIT Han Lab（Song Han）的「TinyML and Efficient AI Computing」課程，最�
 - 對照 llm-awq 原始碼，看 AWQ 搜尋、W4A16 CUDA kernel 與 TinyChat 推論怎麼實作。
 - 注意：作業批改、直播只給 MIT 學生；網路二手介紹有不少過時細節，以官方課程頁為準。
 
+### [Hugging Face Diffusion Models Course](HF-Diffusion-Models-Course.md)
+
+Hugging Face 官方的免費擴散模型課（Jonathan Whitaker、Lewis Tunstall，2022–2023）：4 個單元，從零寫一個小擴散模型、用 🤗 Diffusers 微調與加 guidance、拆解 Stable Diffusion 的 VAE／文字編碼器／UNet／CFG，再到 DDIM inversion 與音訊擴散；每單元附 Colab notebook。Apache-2.0，英文（有社群簡中、日、韓譯本），沒有證書。⚠️ 內容停在 SD 1.x／2.x 世代，沒有 SDXL、DiT、FLUX；部分 SD 2.x checkpoint 已從 Hub 下架，notebook 未鎖套件版本。
+
+可以做到：
+- 從原理搞懂文字生圖模型的加噪／去噪、潛在擴散與 classifier-free guidance。
+- 在免費 Colab 上訓練並微調小的無條件或類別條件擴散模型，上傳到 Hub。
+- 手動組 Stable Diffusion pipeline，做 img2img、inpainting 與 DDIM inversion 編輯。
+
 ## 學習工具
 
 ### [PaperRead](PaperRead.md)
@@ -128,5 +137,6 @@ MIT Han Lab（Song Han）的「TinyML and Efficient AI Computing」課程，最�
 - **想自己從零訓練一個 LLM，連後訓練與 RL 一起學**：Train LLM From Scratch。
 - **已經會訓練 dense 模型，要在叢集上訓練 MoE**：The Ultimate MoE Training Handbook。
 - **想學模型壓縮與高效推論（量化、剪枝、TinyML、LLM 部署）**：MIT 6.5940 EfficientML。
+- **想從原理學擴散模型與 Stable Diffusion，並用 Diffusers 動手做**：Hugging Face Diffusion Models Course。
 - **要讀學術論文、想要繁體中文輔助**：PaperRead。
 - **想讓 AI 家教針對你的程度教一個難的觀念，並長期累積進度**：LearnHarness。
