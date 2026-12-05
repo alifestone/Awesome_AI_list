@@ -256,6 +256,7 @@
     - **[Qwen-Image-2.1](https://huggingface.co/Qwen/Qwen-Image-2.1)** — 7B 文生圖 + 圖像編輯，支援原生透明 RGBA。⚠️ 授權改為 Qwen Research License（非商用），與先前 Apache 2.0 的版本不同。
     - **[FLUX 3 Image Klein](https://huggingface.co/black-forest-labs/flux-3-image-klein)**（Black Forest Labs）— 5.6B 文生圖 + 圖像編輯，最多 10 張參考圖，支援 bounding box 排版；需搭配 prompt upsampler。⚠️ FLUX Kommunity License：非商用，年營收低於 US$500 萬者可商用輸出。
     - **[MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image)**（MiniMax）— 33.1B DiT 文生圖 + 圖像編輯，各種長寬比直出約 16 MP（4096×4096）不經放大，蒸餾到 6 步，最多 16 張參考圖；SGLang、vLLM-Omni、diffusers、ComfyUI 可跑。⚠️ 權重加文字編碼器約 135 GB，需資料中心級 GPU；社群授權排除歐盟／英國／南韓／美國，年營收超過 US$100 萬或提供託管服務須另取授權。
+    - **[Ming-Image-0.2-Design-Layer](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design-Layer)**（inclusionAI／螞蟻集團）— 6B DiT 圖層拆解：把海報、電商圖拆成獨立可編輯的 RGBA 圖層；0.2 版新增角色拆件（依遮擋順序拆部件，供 2D 動畫）與 bounding box 指定拆解。推論程式碼在 [Ming-Image](https://github.com/inclusionAI/Ming-Image)，可用 vLLM-Omni 部署。MIT。⚠️ 官方只驗證過單張 80 GiB GPU，權重約 65 GB。
 
 ---
 
@@ -433,3 +434,4 @@
 - 3D 建模與生成的 AI 生成 3D 資產區新增 img2threejs（coding agent skill，一張參考圖 → 純程式碼、可動畫的 Three.js 模型）。
 - 學習資源的課程 / 教材區新增 Hugging Face Diffusion Models Course（官方擴散模型與 Stable Diffusion 入門課，內容停在 2022–2023）。
 - 電腦視覺新增「Agentic 幾何感知」小類與 Agentic Geometric Perception（NVIDIA 等，coding agent 逐樣本寫程式做幾何感知，目前只有論文）；更新 SpatialClaw：NeurIPS 2026 已接受、11 個骨幹的擴充結果與 Nemotron 3.5 合作。
+- 模型的影像生成區新增 Ming-Image-0.2-Design-Layer（圖層拆解）。

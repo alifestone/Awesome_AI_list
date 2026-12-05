@@ -1,6 +1,6 @@
 # 🧩 模型
 
-可以下載、自己跑的開放模型：本地推理模型、程式碼模型、資安模型、端側小模型、embedding、OCR 與影像生成模型。用途很明確的模型放在對應分類：動漫影片生成見 [🎬 影片製作](../03-影片製作/)，互動世界模型見 [🧊 3D 建模與生成](../02-3D-建模與生成/)。
+可以下載、自己跑的開放模型：本地推理模型、程式碼模型、資安模型、端側小模型、embedding、OCR、影像生成與圖層拆解模型。用途很明確的模型放在對應分類：動漫影片生成見 [🎬 影片製作](../03-影片製作/)，互動世界模型見 [🧊 3D 建模與生成](../02-3D-建模與生成/)。
 
 ## 本地可跑的通用 / 推理模型
 
@@ -139,12 +139,21 @@ MiniMax 從影音模型 MiniMax-H3 衍生的 33.1B 文生圖 + 圖像編輯模�
 - 多參考圖合成（家具放進空房間、產品放進場景），3D 白模轉寫實圖。
 - 用 SGLang 或 vLLM-Omni 自架 OpenAI 相容的生圖 API。
 
+### [Ming-Image-0.2-Design-Layer](Ming-Image-0.2-Design-Layer.md)
+
+螞蟻集團 inclusionAI 的圖層拆解模型（6B DiT）：把已完成的海報、電商圖拆成多張獨立可編輯的 RGBA 圖層。0.2 版新增角色拆件（依遮擋順序拆成頭髮、五官、四肢、衣物等，供 2D 動畫用）與用 bounding box 直接指定要抽出的物件。MIT。⚠️ 官方只驗證過單張 80 GiB GPU（權重約 65 GB）。
+
+可以做到：
+- 把扁平設計稿拆回圖層，再進設計軟體改字、換元素；搭配官方 skill 把圖片轉成可編輯簡報。
+- 把角色立繪拆成部件，接 Live2D／Spine 類的 2D 骨骼動畫。
+- 用框抽出重疊的前景物件，取得透明素材。
+
 ## 怎麼挑
 
 - **筆電上跑最強的**：Bonsai 2；有 32 GB 記憶體、要跑 agent 或看圖：Inkling 2 Mini；記憶體更少：Qwythos-9B。
 - **自架 coding／終端機 agent 模型**：DaisyRose-27B；**程式碼研究**：FrogNano；**本機資安分析**：OrcaCyber Nano 1.0；**多模型系統裡的小幫手**（路由、RAG、子 agent）：Mellum2。
 - **手機或嵌入式裝置**：Needle；**搜尋與 RAG**：EmbeddingGemma 2。
 - **只用 CPU 把 PDF／掃描檔轉 Markdown**：Indra OCR（手寫、複雜表格、老舊掃描效果差；注意商用門檻）。
-- **生圖**：Qwen-Image-2.1（注意非商用）、FLUX 3 Image Klein（需要框選排版時）、MiniMax-H3-Image（要直出 16 MP 大圖、有資料中心級 GPU 時）；**動漫影片**：見影片製作類的 [Index-AniSora](../03-影片製作/Index-AniSora.md)；**可操控的互動世界／遊戲畫面**：見 3D 類「世界模型」的 [Matrix-Game](../02-3D-建模與生成/Matrix-Game.md)、[StreamRender-H3](../02-3D-建模與生成/StreamRender-H3.md)。
+- **生圖**：Qwen-Image-2.1（注意非商用）、FLUX 3 Image Klein（需要框選排版時）、MiniMax-H3-Image（要直出 16 MP 大圖、有資料中心級 GPU 時）；**把現成的圖拆成可編輯圖層**：Ming-Image-0.2-Design-Layer（需 80 GB 級 GPU）；**動漫影片**：見影片製作類的 [Index-AniSora](../03-影片製作/Index-AniSora.md)；**可操控的互動世界／遊戲畫面**：見 3D 類「世界模型」的 [Matrix-Game](../02-3D-建模與生成/Matrix-Game.md)、[StreamRender-H3](../02-3D-建模與生成/StreamRender-H3.md)。
 - **本地跑 Qwen 一直出問題**：先換推論引擎類的 [Qwen Fixed Chat Templates](../11-推論與訓練引擎/Qwen-Fixed-Chat-Templates.md)。
 - 怎麼在本機跑這些模型，見 [推論與訓練引擎](../11-推論與訓練引擎/)。
