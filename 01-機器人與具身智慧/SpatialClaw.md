@@ -9,9 +9,10 @@
 
 > **查證補充**：
 >
-> - GitHub 標題與專案頁都標示「NeurIPS 2026」，但兩處都沒有明確寫出「已被接受」。
-> - README 的 BibTeX 則把它列為「arXiv preprint」（2026），沒有附 arXiv 編號。
+> - README 的 News 在 2026-09-25 宣布論文已被 NeurIPS 2026 接受。
+> - README 的 BibTeX 仍寫「arXiv preprint」，沒有附 arXiv 編號；Paper 連結指向專案頁上的 PDF（截至 2026-12-06）。
 > - 作者來自 NVIDIA 與 KAIST AI，並非全部是 NVIDIA。
+> - 同團隊 2026-12 另發表 [Agentic Geometric Perception](../15-電腦視覺/Agentic-Geometric-Perception.md)（arXiv 2612.06322），把「agent 寫程式組合感知工具」的思路延伸到相機位姿、深度、點追蹤等幾何感知任務。
 
 ## 概述
 
@@ -50,6 +51,19 @@ SpatialClaw 是一篇 agentic 空間推理論文的官方實作。核心主張�
   | VADAR | 單次 | 40.5（僅單張影像基準） |
   | pySpatial | 單次 | 47.8 |
   | SpaceTools-Toolshed | tool-call | 48.7 |
+
+- **擴充骨幹結果**（README「Expanded Backbone Results」，共 11 個骨幹，含開源與商用模型；無工具 → SpatialClaw）：
+
+  | 骨幹 | 無工具 | SpatialClaw | 增益 |
+  |---|---|---|---|
+  | GPT-6 Astra | 71.3 | 77.4 | +6.1 |
+  | Opus 5 | 58.5 | 73.5 | +15.0 |
+  | GPT-6 Sol | 61.2 | 72.9 | +11.7 |
+  | Qwen3.8-27B | 59.8 | 67.3 | +7.5 |
+
+- **最新動態**（README News）：
+  - 2026-09-25：論文被 NeurIPS 2026 接受，同時公布上表的擴充結果。
+  - 2026-10-15：SpatialClaw 為 NVIDIA Nemotron 3.5 Super VL 提供可執行的影片問答示範，用於 agentic 視覺訓練（見 repo 的 `docs/nemotron.md`）。
 
 ## 技術架構或運作原理
 
@@ -117,7 +131,7 @@ python -m spatial_agent.entrypoints.run \
 
 - 非商業授權（-NC），不能直接用於商業產品。
 - 安裝流程較重：需要 submodule，setup 要 15–30 分鐘，大規模實驗需要 SLURM 叢集與預先下載的權重。
-- 成績都是作者自行報告。會議接受狀態沒有明確說明，也沒有提供 arXiv 編號。
+- 成績都是作者自行報告。README 仍沒有提供 arXiv 編號。
 - 屬於空間推理問答研究，並非直接控制機器人的系統。用在具身任務時需要自行整合。
 
 ## 相關工具
@@ -126,6 +140,7 @@ python -m spatial_agent.entrypoints.run \
 - Depth Anything 3（深度與重建）
 - LangGraph、vLLM、Jupyter
 - 其他空間 agent：VADAR、pySpatial、SpaceTools
+- [Agentic Geometric Perception](../15-電腦視覺/Agentic-Geometric-Perception.md)（同團隊，coding agent 做幾何感知）
 
 ## 資料來源
 

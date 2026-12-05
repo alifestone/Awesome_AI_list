@@ -9,7 +9,7 @@
 
 - **研究**
     - **[ARC](https://arc-robot-reasoning.github.io/)** — 機器人基礎模型的推理訓練法：自動替既有示範資料標註「以動作為依據的因果推理」，再微調 π0.5 等 VLA，不需收新示範。程式碼與模型待釋出。
-    - **[SpatialClaw](https://github.com/NVlabs/SpatialClaw)**（NVIDIA，NeurIPS 2026）— 以「寫程式」當動作介面的空間推理 agent：VLM 在持久 Jupyter kernel 裡呼叫 SAM3、Depth-Anything-3 等感知工具，免訓練。
+    - **[SpatialClaw](https://github.com/NVlabs/SpatialClaw)**（NVIDIA＋KAIST，NeurIPS 2026 已接受）— 以「寫程式」當動作介面的空間推理 agent：VLM 在持久 Jupyter kernel 裡呼叫 SAM3、Depth-Anything-3 等感知工具，免訓練。
 - **動作生成**
     - **[MotionBricks](https://github.com/NVlabs/motionbricks)**（NVIDIA，SIGGRAPH 2026）— 即時生成人物與人形機器人動作的模組化潛在生成模型：給最近姿勢與目標姿勢自動補間，Smart Primitives 組出移動與物件互動；同一模型驅動 SOMA 人體與 Unitree G1，專案頁報告約 15,000 FPS、2 ms 延遲。程式碼 Apache-2.0，模型 NVIDIA Open Model Agreement（可商用）。⚠️ 需 NVIDIA GPU；不含訓練流程；範例動作檔僅限評估；未經實體機器人控制驗證。
 - **模擬**
@@ -330,6 +330,8 @@
     - **[Kornia](https://github.com/kornia/kornia)** — 建立在 PyTorch 上的可微分電腦視覺函式庫：1,200+ 運算子（濾波、相機模型、對極幾何、PnP、RANSAC、LoFTR／LightGlue 特徵匹配、資料增強），整批在 GPU 上執行、大多可反向傳播；可 `torch.compile` 與匯出 ONNX。官網定位「機器人與空間 AI 的電腦視覺」。v0.9.0（2026-10）。Apache-2.0。⚠️ 只有整批 GPU 運算才比 OpenCV 快；半精度支援不完整。
 - **串流 3D 重建**
     - **[LingBot-Map](https://github.com/Robbyant/lingbot-map)**（Robbyant／螞蟻集團）— 前饋式串流 3D 重建模型（ECCV 2026）：逐幀輸入影片，直接輸出相機位姿與深度、累積成點雲與軌跡，不需逐場景最佳化；錨點＋位姿參考視窗＋軌跡記憶，paged KV cache，518×378 約 20 FPS、10,000+ 幀。權重在 [Hugging Face](https://huggingface.co/robbyant/lingbot-map)，[專案頁](https://technology.robbyant.com/lingbot-map)。Apache-2.0。⚠️ 需 NVIDIA GPU；超過約 320 幀要用 keyframe／視窗模式；2.0 版改為 CC BY-NC 4.0。
+- **Agentic 幾何感知**
+    - **[Agentic Geometric Perception](https://arxiv.org/abs/2612.06322)**（NVIDIA 等，arXiv 2612.06322；[專案頁](https://agentic-geometric-perception.github.io)）— 讓 coding agent（Claude Code、Codex 等）針對每筆輸入寫程式，組合 VGGT、MoGe、CoTracker、SAM 3、COLMAP 等現有方法；12 種幾何感知任務的 16 個設定中，作者報告 15 個勝過現有最強方法（最多 5.8 倍）。⚠️ 只有論文、尚未釋出程式碼；每個樣本要幾分鐘到幾十分鐘。
 
 ---
 
@@ -430,3 +432,4 @@
 - 3D 建模與生成的 Blender × Agent 區新增 Scenario for Blender（Scenario 官方 Blender 擴充，視窗內雲端生成圖片／影片／3D／PBR／HDRI，附本機 MCP）。
 - 3D 建模與生成的 AI 生成 3D 資產區新增 img2threejs（coding agent skill，一張參考圖 → 純程式碼、可動畫的 Three.js 模型）。
 - 學習資源的課程 / 教材區新增 Hugging Face Diffusion Models Course（官方擴散模型與 Stable Diffusion 入門課，內容停在 2022–2023）。
+- 電腦視覺新增「Agentic 幾何感知」小類與 Agentic Geometric Perception（NVIDIA 等，coding agent 逐樣本寫程式做幾何感知，目前只有論文）；更新 SpatialClaw：NeurIPS 2026 已接受、11 個骨幹的擴充結果與 Nemotron 3.5 合作。
