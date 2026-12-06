@@ -277,6 +277,7 @@
 - **[Betelgeuse](https://github.com/Betelgeuse-AI/Betelgeuse)** — llama.cpp 的 C++／CUDA fork：MoE 路由專家按需從 NVMe 分頁進有上限的 VRAM 池，用 RTX 3060 12 GB + 16 GB RAM 跑 DeepSeek-V4.1-Flash（748B）與 Qwen3.8 Flash Next（自測熱跑約 19／22 tok/s），附 OpenAI 相容 `bel-server`。MIT（模型權重另依上游授權）。⚠️ 實驗性：只認證 `sm_86`＋Linux＋本機 NVMe，單一 context、記錄的 context 只有 512。
 - **[OpenVINO](https://github.com/openvinotoolkit/openvino)**（Intel）— 官方開源推論工具組：PyTorch／TensorFlow／ONNX 等模型轉檔後，在 CPU（x86、ARM）、Intel 內顯／獨顯與 Core Ultra NPU 上最佳化執行；涵蓋視覺、語音、LLM、VLM、文生圖，另有 GenAI 函式庫、NNCF 壓縮、Model Server，可當 ONNX Runtime／vLLM／torch.compile 後端。Apache-2.0。⚠️ `ovc` 預設送匿名統計到 Google Analytics，需 `opt_in_out --opt_out`。
 - **[Qwen Fixed Chat Templates](https://huggingface.co/froggeric/Qwen-Fixed-Chat-Templates)** — 修正版的 Qwen chat template（依名稱判斷）。
+- **[Magnitude](https://github.com/magnitudedev/magnitude)** — 開源本地推論引擎：MoE 專家分層放 GPU／RAM／SSD 並預取，下載模型時在你的晶片上自動調校 kernel、搭配推測解碼 drafter；Metal、CUDA、Vulkan、CPU 皆可，附桌面 App、CLI、Docker，一鍵接 Claude Code、Codex、OpenCode 等 agent，可直接讀 LM Studio／Ollama 的 GGUF。Apache-2.0。⚠️ 多 GPU 機器上一個模型只用一張卡；NVIDIA 需 RTX 30 以上。
 
 ---
 
@@ -435,3 +436,4 @@
 - 學習資源的課程 / 教材區新增 Hugging Face Diffusion Models Course（官方擴散模型與 Stable Diffusion 入門課，內容停在 2022–2023）。
 - 電腦視覺新增「Agentic 幾何感知」小類與 Agentic Geometric Perception（NVIDIA 等，coding agent 逐樣本寫程式做幾何感知，目前只有論文）；更新 SpatialClaw：NeurIPS 2026 已接受、11 個骨幹的擴充結果與 Nemotron 3.5 合作。
 - 模型的影像生成區新增 Ming-Image-0.2-Design-Layer（圖層拆解）。
+- 推論與訓練引擎新增 Magnitude（Apache-2.0 本地推論引擎，MoE 分層放 GPU／RAM／SSD，附桌面 App、一鍵接 coding agent）。

@@ -144,10 +144,20 @@ Intel 官方開源推論工具組：把 PyTorch、TensorFlow、ONNX 等模型轉
 - 在 llama.cpp、LM Studio、vLLM、SGLang、MLX 等本地引擎上穩定跑 Qwen。
 - 讓 Qwen 接 Claude Code、Cline、Cursor 等 agent 或工具呼叫流程時不再崩潰或卡住。
 
+### [Magnitude](Magnitude.md)
+
+開源本地推論引擎（Rust），把 MoE 模型分層放在 GPU、RAM 與 SSD，並在你的晶片上自動調校 kernel、搭配推測解碼 drafter；支援 Apple Silicon（Metal）、NVIDIA（CUDA）、AMD／Intel（Vulkan）或純 CPU，附桌面 App、CLI 與 Docker。Apache-2.0。⚠️ 多 GPU 機器上一個模型只用一張卡。
+
+可以做到：
+- 在 Mac 或一般 PC 上跑超過 VRAM 的 DeepSeek V4.1、Qwen、GLM、Gemma 4 等 GGUF 模型，不用自己調參。
+- 一鍵接上 Claude Code、Codex、OpenCode、Cline 等 agent，其他工具走 OpenAI 相容 API。
+- 直接讀取 LM Studio、Ollama、llama.cpp 已下載的 GGUF。
+
 ## 怎麼挑
 
 - **想在家用 PC 跑大型 MoE 模型**：Strata；想要繁中圖形介面帶著裝，可試 Strata Easy TW（測試版）。
 - **想用 SSD 串流跑超過 RAM 的 MoE 模型（實驗性）**：Janas。
+- **想要裝好就能用的桌面 App，自動推薦模型、一鍵接 agent，Mac／NVIDIA／AMD／Intel／純 CPU 都行**：Magnitude。
 - **想用一套引擎跑很多種前沿 MoE 模型（GLM、Kimi、DeepSeek、Qwen），有沒有 GPU 都行**：colibri。
 - **想微調模型，或要一個圖形介面跑本地模型**：Unsloth。
 - **想用網頁介面微調 100+ 種模型，或需要 PPO／DPO 等完整後訓練流程**：LlamaFactory。
