@@ -53,6 +53,7 @@
     - **[MeshAnything](https://github.com/buaacyw/MeshAnything)**（ICLR 2025；[V2](https://github.com/buaacyw/MeshAnythingV2) 為 ICCV 2025）— 把掃描、重建或生成的稠密網格／點雲轉成像美術手做的低面數網格（V1 最多 800 面、V2 1,600 面），相當於 AI 自動重新拓撲。⚠️ S-Lab 授權，僅限非商業。
     - **[AssetFurnace](https://github.com/Bingeljell/image-to-3dlab)**（[官網](https://assetfurnace.com)）— 本機開源 3D 資產工作室：文字／圖片 → 參考圖 → 3D（可選 Pixal3D、TRELLIS.2、Hunyuan3D、Stable Fast 3D）→ 減面清理、Pixel Match → 自動綁骨並套 21 種動作，輸出遊戲用 GLB；支援 Apple Silicon、NVIDIA、AMD，附 MCP server。App 為 Apache-2.0，⚠️ 各後端模型授權不同；另有付費雲端版。
     - **[img2threejs](https://github.com/img2threejs/img2threejs)**（[展示廊](https://img2threejs.io/)）— 給 Claude Code、Codex 等 agent 的 skill：一張參考圖 → 用 TypeScript 寫出程序化的 Three.js 模型（不抽網格、不用現成素材），附 pivot／socket 可直接做動畫；分階段渲染比對、品質閘門、省 token，另有角色綁骨、CS2 武器、轉 GLB 等外掛。Apache-2.0。
+    - **[Charakuru（きゃらくる）](https://github.com/nanocle/Charakuru)**（[Tripo 介紹頁](https://www.tripo3d.ai/3d-tools/3d-avatar-maker-by-nano-charakuru)）— 一張角色全身圖 → 綁骨、擺動物、表情齊全的 VRM 1.0 虛擬形象：本機 App ＋ Claude Code／Codex 用的 Skills，七步逐步審核，agent 用 Tripo 生成網格並操作 Blender。需 Tripo 點數；⚠️ 自訂 source-available 授權（非開源；成品可販售，年營收／募資達 1 億日圓的公司需另簽）。
 - **世界模型**
     - **[World Labs](https://www.worldlabs.ai/)** — 生成可探索 3D 世界的服務（Marble）。
     - **[HY-World 2.0](https://github.com/Tencent-Hunyuan/HY-World-2.0)** — 騰訊混元 3D 世界模型，文字／圖片生成可走動的 3D 世界，也能從照片影片重建（⚠️ 排除歐盟／英國／南韓）。
@@ -437,3 +438,4 @@
 - 電腦視覺新增「Agentic 幾何感知」小類與 Agentic Geometric Perception（NVIDIA 等，coding agent 逐樣本寫程式做幾何感知，目前只有論文）；更新 SpatialClaw：NeurIPS 2026 已接受、11 個骨幹的擴充結果與 Nemotron 3.5 合作。
 - 模型的影像生成區新增 Ming-Image-0.2-Design-Layer（圖層拆解）。
 - 推論與訓練引擎新增 Magnitude（Apache-2.0 本地推論引擎，MoE 分層放 GPU／RAM／SSD，附桌面 App、一鍵接 coding agent）。
+- 3D 建模與生成的 AI 生成 3D 資產區新增 Charakuru（一張角色圖 → VRM 1.0 虛擬形象，agent 照 Skills 用 Tripo 與 Blender 逐步製作，source-available）。

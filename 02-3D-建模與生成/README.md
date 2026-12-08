@@ -198,6 +198,15 @@ ICLR 2025 論文的官方實作（V2 為 ICCV 2025）：用自迴歸 Transformer
 - 先列細節清單（倒角、螺絲、刻線、磨損）再生成，並回報看不到的區域是推測的。
 - 透過外掛延伸到角色綁骨動畫（character）、CS2 武器造型（cs2），或轉出 GLB 網格（img2glb）。
 
+### [Charakuru（きゃらくる）](Charakuru.md)
+
+一張角色全身圖 → VRM 1.0 虛擬形象的工具包：本機瀏覽器 App ＋ 給 Claude Code／Codex 的製作 Skills。分七步（多視角圖、Tripo 生成網格、拆件 UV 貼圖組裝、綁骨與擺動物、表情、試駕），每步停下讓你在 App 檢查再繼續，Blender 全由 agent 操作。成品約 10 萬面四邊面網格。需 Tripo 點數；⚠️ 自訂 source-available 授權（非開源，模型可商用販售，大公司需另簽）。
+
+可以做到：
+- 把原創角色插圖做成帶骨架、頭髮裙子擺動、表情與嘴型的 VRM，用在直播或 VRM 應用。
+- 單張圖要求重畫、只重做頭或身體網格，完成後再要求改顏色、擺動物或加表情。
+- 布線乾淨的四邊面網格，方便之後在 Blender 裡手動修改。
+
 ## 世界模型
 
 ### [World Labs](World-Labs.md)
@@ -279,7 +288,7 @@ Apple 的單目新視角合成模型（ICLR 2026）：一張照片一次前饋�
 - 要**精確、可製造的工程模型**：FreeCAD MCP、Rhino MCP、MAC，或在 OpenUSD 管線裡用 USD BRep；想讓自己的 agent 一路做到製造檢查、工程圖與送印，用 text-to-cad。
 - 要**讓 AI 操作 Blender**：MCP for Blender 是底層連線，再搭 cc-blender-skill 或 TheLongSilence 的 skill 提升品質；要做**會動、綁好骨的機械或道具**，參考 AnyMachine 的腳本與流程；要**在 Blender 裡直接生成貼圖、PBR 材質、HDRI、灰模與渲染圖**（雲端付費），用 Scenario for Blender。
 - 要**在 Omniverse／Isaac Sim 裡用 agent**：Kit USD Agents。
-- 要**從圖片生成單一 3D 資產**：想本機跑、可商用選 TRELLIS.2（注意相依套件授權）或 Stable Fast 3D（最快、顯存需求低）；要 PBR 品質選 Hunyuan3D 2.1（注意地區限制）；要**本機一條龍做到綁骨、會動的遊戲角色**（含 Mac），用 AssetFurnace；要**純程式碼、零件可動的 Three.js 模型**（不是網格檔），讓 coding agent 用 img2threejs 重建；不想架 GPU、要 agent 一路做到綁骨動畫，用 Meshy MCP Server 或 Hyper3D。
+- 要**從圖片生成單一 3D 資產**：想本機跑、可商用選 TRELLIS.2（注意相依套件授權）或 Stable Fast 3D（最快、顯存需求低）；要 PBR 品質選 Hunyuan3D 2.1（注意地區限制）；要**本機一條龍做到綁骨、會動的遊戲角色**（含 Mac），用 AssetFurnace；要**把角色插圖做成綁骨、擺動、表情齊全的 VRM 虛擬形象**，用 Charakuru（需 Tripo 點數）；要**純程式碼、零件可動的 Three.js 模型**（不是網格檔），讓 coding agent 用 img2threejs 重建；不想架 GPU、要 agent 一路做到綁骨動畫，用 Meshy MCP Server 或 Hyper3D。
 - 已經有稠密網格（掃描、重建、生成），要**轉成低面數、布線乾淨的網格**：MeshAnything（非商業、面數上限 1,600），商用可改用 Meshy 的 Smart Topology 或 Stable Fast 3D 的重新網格化。
 - 要**單圖直接生成 3D 高斯點雲**（不是網格）：Idol（約 8 GB 顯存；注意相依編碼器的授權），生成後可用 SuperSplat 清理與發布。
 - 要**整個可探索場景**：World Labs（商業服務）或 HY-World 2.0（開源，需多張 GPU）。
