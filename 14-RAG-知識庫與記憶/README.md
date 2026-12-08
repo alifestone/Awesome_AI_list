@@ -1,6 +1,6 @@
 # 🗂️ RAG、知識庫與記憶
 
-讓 LLM 和 agent 用上你自己的資料：和文件對話的知識庫應用、多模態 RAG 框架、操作 NotebookLM 的工具，以及讓 agent 跨 session 記住事情的記憶層。建構 agent 本身的框架見 [🧠 Agent 框架與編排](../06-Agent-框架與編排/)。
+讓 LLM 和 agent 用上你自己的資料：和文件對話的知識庫應用、多模態 RAG 框架、操作 NotebookLM 的工具、省記憶體的向量索引，以及讓 agent 跨 session 記住事情的記憶層。建構 agent 本身的框架見 [🧠 Agent 框架與編排](../06-Agent-框架與編排/)。
 
 ## 知識庫 / 文件問答
 
@@ -52,8 +52,20 @@
 - 把驗證過的流程沉澱成有版本、可審核、可分享的 Skill，配給需要的 agent。
 - 匯入既有 repo、文件與過去對話，替新 agent 冷啟動；改程式前用 CodeGraph 查影響範圍。
 
+## 向量索引
+
+### [turbovec](turbovec.md)
+
+Rust 寫、附 Python binding 的程式內向量索引，實作 Google 的 TurboQuant：每維壓成 2 或 4 bit（比 float32 小 7.8／15.5 倍），直接在壓縮資料上用 SIMD 搜尋；不需訓練，增刪只要微秒。可直接取代 LangChain、LlamaIndex、Haystack、Agno 的 in-memory store。MIT。⚠️ 每次搜尋掃過全部向量，量化有損；是函式庫不是資料庫服務。
+
+可以做到：
+- 1000 萬筆 768 維 embedding 從 31 GB 壓到約 4 GB 放進記憶體。
+- 在筆電或邊緣裝置上做完全離線的本機檢索。
+- 資料頻繁增刪、搭配 id 白名單過濾的檢索，不必重建索引。
+
 ## 怎麼挑
 
 - **和文件對話、建知識庫**：不寫程式、要本機私密用 AnythingLLM；寫程式處理圖表公式多的文件用 RAG-Anything；讓 agent 操作 NotebookLM 用 notebooklm-py。
 - **讓 agent 跨 session 記住事情**：單一 agent、要知識圖譜與 Python 整合用 Cognee；多個 agent 或多人共享記憶、要權限與資產分配用 TencentDB Agent Memory。
+- **RAG 的 in-memory 向量庫吃太多記憶體**：用 turbovec 直接替換；資料量到數億筆又要低延遲，改用 HNSW／IVF 類索引。
 - **評測 RAG 的品質**：見 Agent 框架類的 [DeepEval](../06-Agent-框架與編排/DeepEval.md)。

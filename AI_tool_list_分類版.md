@@ -326,6 +326,8 @@
 - **Agent 記憶**
     - **[Cognee](https://github.com/topoteretes/cognee)** — 開源 agent 長期記憶平台：把文件、程式碼、對話建成可自架的知識圖譜＋向量索引，`remember`／`recall` 跨 session 取用；免 API key 可用本機小模型跑，附 Claude Code／Codex 外掛與 MCP server。Apache-2.0。
     - **[TencentDB Agent Memory](https://github.com/TencentCloud/TencentDB-Agent-Memory)**（騰訊雲）— 團隊級 agent 記憶中樞：把對話、文件、程式碼整理成 Chat Memory／Skill／Wiki／CodeGraph 四種資產，在面板上審核、設權限並分配給指定 agent；agent 改 base URL 指向 Proxy 即可接入（Claude Code、Codex、CodeBuddy 等）。Docker 自架，MIT。
+- **向量索引**
+    - **[turbovec](https://github.com/RyanCodrai/turbovec)** — Rust／Python 的程式內向量索引，實作 Google TurboQuant：每維 2 或 4 bit（比 float32 小 7.8／15.5 倍），直接在壓縮資料上 SIMD 搜尋，作者測試比 FAISS FastScan 快 2–5 倍；不需訓練、微秒級增刪，可取代 LangChain／LlamaIndex／Haystack／Agno 的 in-memory store。MIT。⚠️ 暴力掃描、量化有損，不是資料庫服務。
 
 ## 👁️ 電腦視覺
 
@@ -439,3 +441,4 @@
 - 模型的影像生成區新增 Ming-Image-0.2-Design-Layer（圖層拆解）。
 - 推論與訓練引擎新增 Magnitude（Apache-2.0 本地推論引擎，MoE 分層放 GPU／RAM／SSD，附桌面 App、一鍵接 coding agent）。
 - 3D 建模與生成的 AI 生成 3D 資產區新增 Charakuru（一張角色圖 → VRM 1.0 虛擬形象，agent 照 Skills 用 Tripo 與 Blender 逐步製作，source-available）。
+- RAG、知識庫與記憶新增「向量索引」小類與 turbovec（TurboQuant 量化的程式內向量索引，2／4-bit，MIT）。
