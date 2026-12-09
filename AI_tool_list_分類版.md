@@ -147,7 +147,7 @@
 ## 🧠 Agent 框架與編排
 
 - **框架**
-    - **[DSPy](https://github.com/stanfordnlp/dspy)** — 用「寫程式」而非手調 prompt 來建構與最佳化 LLM 管線。
+    - **[DSPy](https://github.com/stanfordnlp/dspy)** — 用「寫程式」而非手調 prompt 來建構與最佳化 LLM 管線：Signature 描述任務、Module 組合程式、GEPA／MIPROv2 等最佳化器依指標自動調 prompt 或權重。MIT。3.5 版（2026-11）起不再強制相依 LiteLLM、預設改用 XMLAdapter，RLM、Flex、GEPA 轉正。
     - **[CrewAI](https://github.com/crewAIInc/crewAI)** — 多 agent 角色協作框架。（原放在 Video，已移到這裡）
     - **[Pipecat](https://github.com/pipecat-ai/pipecat)** — 即時語音／多模態對話 agent 框架。（原放在 Video，已移到這裡）
     - **[Swamp](https://github.com/swamp-club/swamp)**（Elder Swamp Club）— 讓 coding agent 把自動化拆成可重用 behavior（TypeScript 型別 + YAML 定義）並接成 workflow（CEL 串資料的 DAG）的 CLI，含 extension registry、vault、版本化 datastore 與執行紀錄；`swamp repo init` 支援 Claude Code、Cursor、Codex 等九種 agent。範例偏雲端維運。原始碼 AGPLv3，官方執行檔商業授權。⚠️ 每個指令都需 swamp-club.com 帳號；預設開啟使用遙測（可關）。
@@ -296,6 +296,7 @@
     - **[AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners)**（Microsoft）— 18 堂 AI agent 入門課：工具呼叫、Agentic RAG、規劃、多 agent、MCP／A2A、context engineering、記憶、電腦操作 agent、本機 agent 與安全；每堂有課文、Python notebook，前 13 堂附影片，含繁體中文翻譯。MIT。⚠️ 範例用 Microsoft Agent Framework＋Azure Foundry，多數需 Azure 帳號。
     - **[MIT 6.5940 EfficientML](https://hanlab.mit.edu/courses/2026-fall-65940)**（MIT Han Lab，Song Han）— 2026 秋季「TinyML and Efficient AI Computing」課程：剪枝、量化、NAS、蒸餾、MCUNet／TinyEngine，再到 LLM 量化與部署、後訓練、長 context、ViT、擴散模型、分散式訓練；錄影與投影片公開，lab 多為 Colab。搭配 [llm-awq](https://github.com/mit-han-lab/llm-awq)（AWQ 4-bit 量化與 TinyChat 官方實作，MIT）。⚠️ 課程材料未標示開放授權；需計算機結構與 ML 基礎。
     - **[Hugging Face Diffusion Models Course](https://github.com/huggingface/diffusion-models-class)**（Jonathan Whitaker、Lewis Tunstall）— Hugging Face 官方免費擴散模型課，4 個單元：從零實作擴散模型、用 🤗 Diffusers 微調與 guidance、拆解 Stable Diffusion（VAE、CLIP 文字編碼、UNet、CFG）、DDIM inversion 與音訊擴散；每單元附 Colab notebook，另有 DreamBooth hackathon notebook。線上版在 [Hugging Face Learn](https://huggingface.co/learn/diffusion-course/unit0/1)。Apache-2.0，英文（社群有簡中、日、韓譯本），無證書。⚠️ 內容停在 2022–2023 的 SD 1.x／2.x，沒有 SDXL、DiT、FLUX；部分 SD 2.x checkpoint 已從 Hub 下架、notebook 未鎖套件版本。
+    - **[Hugging Face Training Agents Course](https://huggingface.co/learn/training-agents-course/unit0/introduction)**（Sergio Paniego、Ben Burtenshaw）— Hugging Face 官方免費 agent 後訓練課：以 Qwen3-1.7B 解 MBPP 的 coding agent 為例，從 agent trace SFT、on-policy 蒸餾、GRPO 到多回合 RL 環境與非同步 RL；用 TRL，練習全跑在 HF Jobs（不需自己的 GPU），附 Fundamentals／Final 證書。Apache-2.0，英文。⚠️ 目前只上線 Unit 0–2，Unit 3–7 尚未推出；跑練習需付 HF Jobs 費用（Unit 1–6 估約 $21–22.50）。
 - **學習工具**
     - **[PaperRead](https://github.com/YuriyLin/PaperRead)** — 以繁體中文閱讀學術論文的研究工作區：論文探索、待讀看板、摘要、閱讀路徑、心智圖與 PDF 對照精讀；支援雲端與本地模型。MIT。
     - **[LearnHarness](https://github.com/amosblomqvist/learnharness)** — 用 AI agent 當家教的桌面 app：先探測你的程度、畫出依賴圖再一步步教，另開練習 session 出變化題；作答時可寫下推理供 agent 調整，教過的內容存成跨 session 的知識圖譜；可附 PDF 讓 agent 裁圖標註。模型自備（API、ChatGPT／Copilot／Grok 訂閱、Claude Code CLI、本地 OpenAI 相容端點），資料存本機。macOS／Windows／Linux。AGPL-3.0。
@@ -442,3 +443,5 @@
 - 推論與訓練引擎新增 Magnitude（Apache-2.0 本地推論引擎，MoE 分層放 GPU／RAM／SSD，附桌面 App、一鍵接 coding agent）。
 - 3D 建模與生成的 AI 生成 3D 資產區新增 Charakuru（一張角色圖 → VRM 1.0 虛擬形象，agent 照 Skills 用 Tripo 與 Blender 逐步製作，source-available）。
 - RAG、知識庫與記憶新增「向量索引」小類與 turbovec（TurboQuant 量化的程式內向量索引，2／4-bit，MIT）。
+- 學習資源的課程 / 教材區新增 Hugging Face Training Agents Course（官方 agent 後訓練課：SFT、蒸餾、GRPO，目前只上線 Unit 0–2）。
+- 更新 DSPy：3.5.0 版的變動（LiteLLM 改選用、預設 XMLAdapter、ReAct 換新實作、移除 CodeAct／ProgramOfThought）與最新數據，補上 iThome 鐵人賽中文介紹文及其過時之處。

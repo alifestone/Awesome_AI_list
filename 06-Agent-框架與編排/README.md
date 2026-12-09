@@ -12,6 +12,7 @@ Stanford NLP 的 Python 框架：用「簽章」描述任務、用程式組合 A
 - 建構資訊擷取、分類、RAG、多跳問答、agent 等需要穩定品質的 LLM 應用。
 - 有標註資料或評分函式時，自動最佳化 prompt。
 - 換底層模型時重新編譯就好，不必重寫 prompt。
+- 注意：3.5 版（2026-11）換了預設 Adapter 與 ReAct 實作、移除 CodeAct／ProgramOfThought，2024 年的舊教學很多 API 已對不上。
 
 ### [CrewAI](CrewAI.md)
 

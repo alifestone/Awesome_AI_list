@@ -103,6 +103,15 @@ Hugging Face 官方的免費擴散模型課（Jonathan Whitaker、Lewis Tunstall
 - 在免費 Colab 上訓練並微調小的無條件或類別條件擴散模型，上傳到 Hub。
 - 手動組 Stable Diffusion pipeline，做 img2img、inpainting 與 DDIM inversion 編輯。
 
+### [Hugging Face Training Agents Course](HF-Training-Agents-Course.md)
+
+Hugging Face 官方的免費 agent 後訓練課（Sergio Paniego、Ben Burtenshaw，2026-11 起）：把 Qwen3-1.7B 用 SFT、on-policy 蒸餾、GRPO 訓練成會用 Python 工具解 MBPP 題的 coding agent，再到多回合 RL 環境、非同步 RL 與真實 harness；用 TRL，練習全在 HF Jobs 上跑、不需自己的 GPU，完成可拿 Fundamentals／Final 證書。Apache-2.0，英文。⚠️ 目前只上線 Unit 0–2（基礎、SFT），蒸餾、GRPO 與期末專題尚未推出；跑練習要付 HF Jobs 費用（Unit 1–6 估約 $21–22.50）。
+
+可以做到：
+- 搞懂 trajectory、trace、rollout、reward 等 agent 訓練名詞，並量測模型在 MBPP 上的基線。
+- 用大模型的 agent trace 對小模型做只算 assistant 回合的 SFT，再和基線比較。
+- 之後的單元推出後，接著練 on-policy 蒸餾、GRPO 與多回合 RL 環境訓練。
+
 ## 學習工具
 
 ### [PaperRead](PaperRead.md)
@@ -138,5 +147,6 @@ Hugging Face 官方的免費擴散模型課（Jonathan Whitaker、Lewis Tunstall
 - **已經會訓練 dense 模型，要在叢集上訓練 MoE**：The Ultimate MoE Training Handbook。
 - **想學模型壓縮與高效推論（量化、剪枝、TinyML、LLM 部署）**：MIT 6.5940 EfficientML。
 - **想從原理學擴散模型與 Stable Diffusion，並用 Diffusers 動手做**：Hugging Face Diffusion Models Course。
+- **想學怎麼把小模型後訓練成會用工具的 agent（SFT、蒸餾、GRPO），沒有 GPU**：Hugging Face Training Agents Course。
 - **要讀學術論文、想要繁體中文輔助**：PaperRead。
 - **想讓 AI 家教針對你的程度教一個難的觀念，並長期累積進度**：LearnHarness。
