@@ -208,6 +208,7 @@
     - **[Ghidra](https://github.com/NationalSecurityAgency/ghidra)** — NSA 開源的逆向工程框架。
     - **[GhidraMCP](https://github.com/LaurieWired/GhidraMCP)** — 讓 LLM 透過 MCP 操作 Ghidra。
     - **[REA](https://github.com/morluto/rea)** — 「Reverse Engineer Anything」：透過 MCP／CLI 讓 agent 逆向分析原生二進位、Electron、.NET、APK、WASM、韌體等目標並附證據；原生分析可用 Hopper、Ghidra 或 IDA。
+    - **[Zword](https://github.com/sai2fast/zword)** — Rust 寫的 AI agent 專用反編譯器與逆向引擎，附 MCP server 與 CLI：整個二進位幾秒內反編譯成有型別的 C，回答標明讀到與推論的部分；支援 ELF／PE／Mach-O、IPSW／kernelcache、APK、.NET、WASM、遊戲主機格式，可與 Ghidra／IDA 互通。Apache-2.0。⚠️ 2026-12 才建立（v0.2.1），跑分為作者自報。
 - **滲透測試**
     - **[Pentest Copilot](https://github.com/bugbasesecurity/pentest-copilot)**（BugBase）— AI 滲透測試助手。
     - **[ARTEX](https://github.com/Hinln/ARTEX)**（備份：[artex-global](https://github.com/jiwoochris/artex-global)、[trhhubsd](https://github.com/trhhubsd/ARTEX)） — AI 自主滲透測試系統，百度「agent+」攻防挑戰賽冠軍專案。AGPL-3.0。
@@ -445,3 +446,4 @@
 - RAG、知識庫與記憶新增「向量索引」小類與 turbovec（TurboQuant 量化的程式內向量索引，2／4-bit，MIT）。
 - 學習資源的課程 / 教材區新增 Hugging Face Training Agents Course（官方 agent 後訓練課：SFT、蒸餾、GRPO，目前只上線 Unit 0–2）。
 - 更新 DSPy：3.5.0 版的變動（LiteLLM 改選用、預設 XMLAdapter、ReAct 換新實作、移除 CodeAct／ProgramOfThought）與最新數據，補上 iThome 鐵人賽中文介紹文及其過時之處。
+- 資安的逆向工程區新增 Zword（Rust 寫的 agent 專用反編譯器，附 MCP server，Apache-2.0）。

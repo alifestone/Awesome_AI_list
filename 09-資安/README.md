@@ -34,6 +34,15 @@ NSA 開源的逆向工程框架，可分析多種處理器指令集與執行檔�
 - 惡意程式分析、軟體互通性研究、舊遊戲與停止維護軟體的保存。
 - 根據分析結果撰寫並測試重新實作。
 
+### [Zword](Zword.md)
+
+Rust 寫的 AI agent 專用逆向工程引擎：自己就是反編譯器（不需 Ghidra／IDA／JVM），把整個二進位反編譯成有型別的 C，附 MCP server（`zword-mcp`）與 CLI，每個回答標明哪些是讀到的、哪些是推論。支援 ELF／PE／Mach-O、十多種指令集、IPSW／kernelcache、APK、.NET、WASM、遊戲主機格式。2026-12 才建立，跑分為作者自報。Apache-2.0。
+
+可以做到：
+- 幾秒內反編譯上萬個函式，讓 agent 一開始就能查整個樣本的函式、呼叫者、字串與虛擬碼。
+- 每個版本都做修補比對（`diff_binaries`），在 CI 或雲端大量掃描樣本。
+- 與 Ghidra／IDA 互相匯入匯出名稱、註解與函式原型。
+
 ## 滲透測試
 
 ### [Pentest Copilot](Pentest-Copilot.md)
@@ -215,7 +224,7 @@ Cisco 把內部安全評估系統的設計提煉成的開放規格：8 個核心
 
 ## 怎麼挑
 
-- **分析二進位程式**：Ghidra + GhidraMCP；要一個 MCP 涵蓋原生程式、Electron、APK、WASM 等多種目標：REA。
+- **分析二進位程式**：Ghidra + GhidraMCP；要一個 MCP 涵蓋原生程式、Electron、APK、WASM 等多種目標：REA；不想裝 Ghidra／IDA、要快速反編譯整個二進位給 agent 查：Zword。
 - **滲透測試**：先從 Pentest Copilot 或 Claude-Red 開始；專做 bug bounty 與外部紅隊、要整套流程到報告：Claude-BugHunter；要多 agent 自主化：Pentest Swarm AI；要有範圍管控與報告的紅隊演練平台：ARES；要有 Web 主控台、資產／漏洞管理的團隊平台：CyberStrikeAI；終端機裡打內網與 AD、要跨 session 記住進度：PentestCode；不分角色、靠共享黑板自主搜尋、可隨時插入人類提示：Cairn。
 - **審查自己的程式碼**：直接在 coding agent 裡跑完整稽核用 Cloudflare Security Audit Skill，要自架平台做大規模 AI 審查用 open-kritt，已知漏洞掃描用 Nuclei，從外部爬網站找外洩密鑰、端點與敏感檔案用 cariddi，JS/TS 相依套件用 CVE Lite CLI；要讓 agent 查某個套件、倉庫或 CVE 的資安情資（是否被利用、誰受影響）用 SecurityContext。
 - **檢查下載的模型檔（GGUF、chat template）有沒有被動手腳**：GGUF Radar。
