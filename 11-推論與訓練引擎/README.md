@@ -153,6 +153,15 @@ Intel 官方開源推論工具組：把 PyTorch、TensorFlow、ONNX 等模型轉
 - 一鍵接上 Claude Code、Codex、OpenCode、Cline 等 agent，其他工具走 OpenAI 相容 API。
 - 直接讀取 LM Studio、Ollama、llama.cpp 已下載的 GGUF。
 
+### [Basalt](Basalt.md)
+
+只為 NVIDIA Blackwell（RTX 50 系列、DGX Spark 等）打造的本地推論引擎，fork 自 Strata：放不進 VRAM 的 MoE 專家留在系統 RAM，也可分到多張 GPU；支援 Qwen3.8-Flash-Next、DeepSeek-V4.1-Flash、Qwen4-35B-A3B、Gemma 4、GLM-5.3-Flash 等 10 個模型家族，附 OpenAI／Anthropic 相容 API 與網頁介面。MIT。⚠️ 主卡必須是 Blackwell；只讀 `.basalt` 格式；預編譯 Linux 版不支援 Ubuntu 22.04。
+
+可以做到：
+- 用 RTX 5090 等 Blackwell 卡在本機跑 DeepSeek-V4.1-Flash、Qwen3.8-Flash-Next 等大型 MoE。
+- 用 NVFP4、STQ-Trellis 等量化 pack 搭配預設開啟的推測解碼加速。
+- 讀 PDF、圖片，部分 Qwen 模型可讀影片；給 Claude Code 等 agent 當本地後端。
+
 ## 怎麼挑
 
 - **想在家用 PC 跑大型 MoE 模型**：Strata；想要繁中圖形介面帶著裝，可試 Strata Easy TW（測試版）。
@@ -162,6 +171,7 @@ Intel 官方開源推論工具組：把 PyTorch、TensorFlow、ONNX 等模型轉
 - **想微調模型，或要一個圖形介面跑本地模型**：Unsloth。
 - **想用網頁介面微調 100+ 種模型，或需要 PPO／DPO 等完整後訓練流程**：LlamaFactory。
 - **想在自己的 GPU 上跑 GLM-5.3-Flash 或 DeepSeek-V4.1-Flash**：Project Maya。
+- **有 RTX 50 系列等 Blackwell 顯卡，想榨出最多速度跑多種 MoE 模型**：Basalt。
 - **只有一台記憶體不大的 Mac，想跑 Gemma 4 26B-A4B**：TurboFieldfare。
 - **想在 Mac、手機或 Windows 上跑 35B MoE，模型與調校一起包好**：edge0。
 - **有資料中心 GPU／NPU 叢集，要自架 DeepSeek-V4.1-Flash**：DeepInfer。

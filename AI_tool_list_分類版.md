@@ -281,6 +281,7 @@
 - **[OpenVINO](https://github.com/openvinotoolkit/openvino)**（Intel）— 官方開源推論工具組：PyTorch／TensorFlow／ONNX 等模型轉檔後，在 CPU（x86、ARM）、Intel 內顯／獨顯與 Core Ultra NPU 上最佳化執行；涵蓋視覺、語音、LLM、VLM、文生圖，另有 GenAI 函式庫、NNCF 壓縮、Model Server，可當 ONNX Runtime／vLLM／torch.compile 後端。Apache-2.0。⚠️ `ovc` 預設送匿名統計到 Google Analytics，需 `opt_in_out --opt_out`。
 - **[Qwen Fixed Chat Templates](https://huggingface.co/froggeric/Qwen-Fixed-Chat-Templates)** — 修正版的 Qwen chat template（依名稱判斷）。
 - **[Magnitude](https://github.com/magnitudedev/magnitude)** — 開源本地推論引擎：MoE 專家分層放 GPU／RAM／SSD 並預取，下載模型時在你的晶片上自動調校 kernel、搭配推測解碼 drafter；Metal、CUDA、Vulkan、CPU 皆可，附桌面 App、CLI、Docker，一鍵接 Claude Code、Codex、OpenCode 等 agent，可直接讀 LM Studio／Ollama 的 GGUF。Apache-2.0。⚠️ 多 GPU 機器上一個模型只用一張卡；NVIDIA 需 RTX 30 以上。
+- **[Basalt](https://github.com/jesdga95/basalt)** — 只為 NVIDIA Blackwell（RTX 50、DGX Spark 等）打造的本地推論引擎，fork 自 Strata：MoE 專家放不進 VRAM 就留在 RAM、可分到多張 GPU；支援 Qwen3.8-Flash-Next、DeepSeek-V4.1-Flash、Qwen4-35B-A3B、Gemma 4、GLM-5.3-Flash 等 10 個家族，附 OpenAI／Anthropic 相容 API 與網頁介面。MIT。⚠️ 主卡必須是 Blackwell；只讀 `.basalt` 格式；預編譯 Linux 版需 glibc 2.38。
 
 ---
 
