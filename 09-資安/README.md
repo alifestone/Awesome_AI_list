@@ -1,6 +1,6 @@
 # 🔐 資安
 
-AI 輔助的資安工具：逆向工程、滲透測試、程式碼漏洞研究與弱點掃描、模型檔供應鏈掃描、威脅偵測與監控，以及 AI agent 的安全規格。LLM 應用的紅隊測試工具 Promptfoo 在 [🧠 Agent 框架與編排](../06-Agent-框架與編排/) 的「LLM 評測」。
+AI 輔助的資安工具：逆向工程、滲透測試、程式碼漏洞研究與弱點掃描、模型檔供應鏈掃描、威脅偵測與監控，AI agent 的提示注入攻防評測，以及 AI agent 的安全規格。LLM 應用的紅隊測試工具 Promptfoo 在 [🧠 Agent 框架與編排](../06-Agent-框架與編排/) 的「LLM 評測」。
 
 > ⚠️ 這裡許多工具是雙重用途，**只能用在你擁有或取得書面授權的系統上**。收錄目的是防禦、教學與合法授權測試。
 
@@ -212,6 +212,17 @@ Hugging Face 給 Enterprise 客戶的付費加購服務：資安 agent 即時掃
 - 私有倉庫被意外或惡意公開時，馬上知道是誰、從哪裡、有沒有外部下載。
 - 讓 agent 先讀完 Hub 活動紀錄，只把值得處理的事件推給資安團隊。
 
+## AI agent 提示注入攻防評測
+
+### [AgentDojo](AgentDojo.md)
+
+ETH Zurich SPY Lab 的研究用評測環境（NeurIPS 2024）：讓 agent 在模擬的信箱／行事曆／雲端硬碟、Slack、旅遊訂房、網銀裡做事，同時把攻擊文字藏進工具回傳的資料，量測任務完成率與被劫持的比例。97 個使用者任務、629 個安全測試案例，直接檢查環境狀態判定，不靠 LLM 裁判。MIT。⚠️ 跑全套要大量 API 呼叫；內建模型清單較舊，新模型走 OpenAI 相容端點或本機 vLLM。
+
+可以做到：
+- 量化自家 agent 或新模型被間接提示注入劫持的機率，和公開結果比較。
+- 比較 tool_filter、spotlighting、重述指令、PI 偵測器等防禦在安全與可用性之間的取捨。
+- 用自己的工具與資料寫專屬題組，研究新的攻擊或防禦。
+
 ## AI agent 安全規格 / 治理
 
 ### [Foundry Security Spec](Foundry-Security-Spec.md)
@@ -231,4 +242,5 @@ Cisco 把內部安全評估系統的設計提煉成的開放規格：8 個核心
 - **監控組織在 Hugging Face Hub 上的異常活動**（Enterprise 方案）：Hugging Face Nightwatch。
 - **測試自己的 LLM 應用（紅隊）**：[Promptfoo](../06-Agent-框架與編排/Promptfoo.md)，和偏品質評測的 [DeepEval](../06-Agent-框架與編排/DeepEval.md) 一起放在 Agent 框架類的「LLM 評測」。
 - **想在本機用不上雲的資安專用模型**：[OrcaCyber Nano 1.0](../10-模型/OrcaCyber-Nano-1.0.md)（在模型類）。
+- **量測 agent 抵抗提示注入的能力、比較防禦方法**：AgentDojo（研究用基準）；對自己的應用做紅隊測試則用 Promptfoo。
 - **設計 AI 資安系統**：Foundry Security Spec；skill 發布前的安全政策可參考 [yao-meta-skill](../06-Agent-框架與編排/yao-meta-skill.md)。
