@@ -331,6 +331,7 @@
     - **[AnythingLLM](https://github.com/Mintplex-Labs/anything-llm)** — 一體化本地 LLM 應用：文件 RAG 對話、agent，可接各家模型。
     - **[RAG-Anything](https://github.com/HKUDS/RAG-Anything)**（HKUDS）— 建在 LightRAG 上的多模態 RAG 框架：解析 PDF／Office／圖片中的文字、圖、表格、公式，建成多模態知識圖譜做混合檢索。Python 函式庫，可接本機模型。MIT。
     - **[notebooklm-py](https://github.com/teng-lin/notebooklm-py)** — 非官方 NotebookLM Python API／CLI／agent skill：讓 Claude Code 等 agent 操作 NotebookLM 問答、生成 podcast／簡報／測驗並批次下載。
+    - **[Health Vietnam](https://github.com/healthvietnam/healthvietnam.com)** — 15 語系循證醫療健康知識目錄（CC BY 4.0）、兩層知識圖譜 OpenAPI 3.1、5 個 `SKILL.md` 技能與免認證 Remote MCP（37 項無狀態臨床計算器；僅供資訊參考，後端未開源）。
 - **Agent 記憶**
     - **[Cognee](https://github.com/topoteretes/cognee)** — 開源 agent 長期記憶平台：把文件、程式碼、對話建成可自架的知識圖譜＋向量索引，`remember`／`recall` 跨 session 取用；免 API key 可用本機小模型跑，附 Claude Code／Codex 外掛與 MCP server。Apache-2.0。
     - **[TencentDB Agent Memory](https://github.com/TencentCloud/TencentDB-Agent-Memory)**（騰訊雲）— 團隊級 agent 記憶中樞：把對話、文件、程式碼整理成 Chat Memory／Skill／Wiki／CodeGraph 四種資產，在面板上審核、設權限並分配給指定 agent；agent 改 base URL 指向 Proxy 即可接入（Claude Code、Codex、CodeBuddy 等）。Docker 自架，MIT。

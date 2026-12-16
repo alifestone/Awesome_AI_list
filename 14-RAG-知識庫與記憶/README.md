@@ -31,6 +31,15 @@
 - 批次生成 podcast、影片、簡報、測驗、心智圖並下載成 MP3／PDF／CSV／JSON。
 - 用筆記本當 agent 的跨 session 記憶或專案知識庫。
 
+### [Health Vietnam](Health-Vietnam.md)
+
+15 語系循證醫學知識庫、兩層醫療知識圖譜與 5 個 `SKILL.md` Agent Skills，搭配免認證 Streamable HTTP Remote MCP（`https://healthvietnam.com/mcp`）與 OpenAPI 3.1 檢索端點。
+
+可以做到：
+- 透過 `npx skills add healthvietnam/healthvietnam.com` 安裝 5 個臨床與營養技能，或免金鑰接入 Remote MCP 進行唯讀檢索。
+- 查詢兩層醫療知識圖譜與 961 個 A–Z 健康主題，並執行 37 項無狀態臨床與 WHO 亞太指標計算。
+- 在網頁端免登入離線計算 16 項核心臨床指標（僅供健康資訊參考，非診斷用途）。
+
 ## Agent 記憶
 
 ### [Cognee](cognee.md)
@@ -66,6 +75,7 @@ Rust 寫、附 Python binding 的程式內向量索引，實作 Google 的 Turbo
 ## 怎麼挑
 
 - **和文件對話、建知識庫**：不寫程式、要本機私密用 AnythingLLM；寫程式處理圖表公式多的文件用 RAG-Anything；讓 agent 操作 NotebookLM 用 notebooklm-py。
+- **醫療健康多語系知識圖譜與免金鑰臨床工具**：用 Health Vietnam（CC BY 4.0 目錄、5 個 `SKILL.md`、Remote MCP 與 OpenAPI 3.1；僅供資訊參考）。
 - **讓 agent 跨 session 記住事情**：單一 agent、要知識圖譜與 Python 整合用 Cognee；多個 agent 或多人共享記憶、要權限與資產分配用 TencentDB Agent Memory。
 - **RAG 的 in-memory 向量庫吃太多記憶體**：用 turbovec 直接替換；資料量到數億筆又要低延遲，改用 HNSW／IVF 類索引。
 - **評測 RAG 的品質**：見 Agent 框架類的 [DeepEval](../06-Agent-框架與編排/DeepEval.md)。
