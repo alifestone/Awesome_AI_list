@@ -222,6 +222,7 @@
     - **[PentestCode](https://github.com/s0ld13rr/pentestcode)** — 終端機裡的多 agent 自主滲透測試 agent（OpenCode 的 hard fork），共用可跨 session 保存的 engagement state 並推薦攻擊路徑，偏內網與 AD；支援 20+ 個 LLM provider。Beta。⚠️ 高度雙重用途，僅限授權測試。MIT。
     - **[Cairn](https://github.com/oritera/Cairn)** — 通用 AI 狀態空間搜尋引擎，首先用在自主滲透測試／CTF：agent 不分角色，只透過共享的事實－意圖圖（黑板）協作，可隨時注入人類提示；worker 用 Claude Code、Codex 或 Pi。騰訊雲黑客松 AI 滲透測試賽唯一全解（54/54）。⚠️ 雙重用途，僅限授權測試。AGPL-3.0，商用另購授權。
     - **[Shannon](https://github.com/KeygraphHQ/shannon)**（Keygraph）— 白箱網頁應用／API 自主滲透測試 agent：讀原始碼找攻擊路徑，再對執行中的應用實際攻擊，只回報做出 PoC 的漏洞；涵蓋 Injection、XSS、SSRF、身分驗證與授權失效。`npx @keygraph/shannon` 啟動、一次性 Docker 容器執行，有 GitHub Action／GitLab CI，輸出 PDF、Markdown、SARIF；BYOK，支援本機模型。⚠️ 會改動目標資料，僅限授權的非正式環境。AGPL-3.0，黑箱測試等在商業版。
+    - **[Decepticon](https://github.com/BitterSecurity/Decepticon)**（Bitter Security）— 多 agent 自主紅隊 agent：16 個依 kill chain 分工的 agent 在 Kali 沙箱裡執行，可自行啟動 Sliver C2、BloodHound、逆向工具；有 RoE 範圍檢查、Neo4j 攻擊知識圖、Web 儀表板與 MCP。BYOK，支援 Ollama。⚠️ 高度雙重用途，需 Docker socket 權限，建議只在隔離 VM 跑；發版頻繁、尚不穩定。Apache-2.0，官網另有付費方案。
 - **程式碼漏洞研究 / 弱點掃描**
     - **[open-kritt](https://github.com/Kritt-ai/open-kritt)** — 自架的 AI 漏洞研究平台：把研究拆成小任務，交給 Codex／Claude Code 平行執行，再驗證、排序與去重。AGPL-3.0。
     - **[Cloudflare Security Audit Skill](https://github.com/cloudflare/security-audit-skill)**（Cloudflare）— coding agent 資安稽核 skill，其內部漏洞挖掘 harness 的起點：偵查 → 依覆蓋率帳本分派 hunter → 對抗式驗證 → 結構化 `findings.json` → 獨立複核 → 報告；預設只給指引，明確要求才跑完整稽核。執行目標程式碼前要求 OS 層級沙箱。MIT。
@@ -457,3 +458,4 @@
 - 資安的滲透測試區新增 Shannon（Keygraph 的白箱網頁應用／API 自主滲透測試，只報已實證漏洞，AGPL-3.0）。
 - 學習資源的課程 / 教材區新增 RLCode Reinforcement Learning（一個演算法一個檔案的 PyTorch 強化學習範例，從 Q-Learning 到 PPO 與 Go-Explore，MIT）。
 - 影片製作的虛擬主播 / 2D 虛擬形象區新增 Live2D Forge（一張立繪自動做成 WebGPU 2D avatar，MIT）。
+- 資安的滲透測試區新增 Decepticon（Bitter Security 的多 agent 自主紅隊 agent，完整 kill chain 含 C2，Apache-2.0）。
