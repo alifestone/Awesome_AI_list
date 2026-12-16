@@ -280,6 +280,15 @@ Claude Code skill：輸入 TikTok、Reels 或 Shorts 網址，拆解開場鉤子
 - 把一張原創角色圖交給 AI agent，拆成可動的模型。
 - 參考 WebGL2 網格變形、表情 key shape 與瀏覽器內對嘴的實作。
 
+### [Live2D Forge](Live2D-Forge.md)
+
+一張角色插圖 → 分層 2K PSD → 單檔 `.k2d` 2D avatar，全自動拆圖層、綁定、品管，在瀏覽器用 WebGPU 播放（頭部轉向、髮束與布料物理、重打光、對嘴、網路攝影機追蹤）。拆圖可用 Gemini NanoBanana 3 API（不需 GPU）或 See-through（Colab 免費 T4／本機 24 GB GPU）。提供 macOS／Linux／Windows 預編譯 CLI。MIT。⚠️ 非 Live2D 官方，輸出自家 `.k2d` 格式、不能直接給 VTube Studio 用；2026-12 才發布 v0.1.0；nb3 與 VLM 審稿會把圖送到 Gemini／OpenAI，沒設 key 時會借用本機已登入的 codex／claude CLI。
+
+可以做到：
+- 一條指令把原創立繪做成可動的 2D avatar，放上網頁或直播。
+- 沒有大顯卡也能用 API 把立繪拆成可綁定的分層 PSD。
+- 參考「單圖 → 分層 → 自動綁定 → 自動品管」的完整流程與 WebGPU 角色渲染。
+
 ## 角色參考素材
 
 ### [AIモデル顔データベース](AI-Model-Face-Database.md)
@@ -331,6 +340,6 @@ Claude Opus 5.5 在 Claude Code 裡生成的音樂 MV 原始碼，作者只給�
 - **產品發表片、動態設計**：HyperFrames、Remotion，或用 Cinetic、onetake 這類 skill 加上導演思維；手上有想模仿的參考片、要量出它的節奏與運鏡再畫新片，用 Moodreel。
 - **剪現有素材**：本機用 ffmpeg-skill，要時間軸介面用 Palmier Pro，雲端用 ChatCut。
 - **用 AI 生成畫面**：要在自己顯卡上跑開源影片模型用 WanGP，要動漫風格用 Index-AniSora；要一次接 30 多個商用模型、交付可編輯的 AE 專案用 Higgsfield MCP；要類似 Higgsfield 的畫布＋時間軸、但專案留在本機用 BeatDesign；已有 LibTV 會員、想一句話交給平台出片（不在意模型與 prompt 控制）用 LibTV Skills；要精準控制鏡位與物理用 Code Video Model（需 GPU 與多個外部 API）。
-- **要一個在瀏覽器裡即時動的 2D 虛擬形象（直播、VTuber），或想從一張角色圖做出可動模型**：Keshin2D。
+- **要一個在瀏覽器裡即時動的 2D 虛擬形象（直播、VTuber），或想從一張角色圖做出可動模型**：Keshin2D（WebGL2、可輸出到 OBS）；要全自動拆圖層、綁定並有布料物理與重打光，用 Live2D Forge（WebGPU，需 Gemini API 或 GPU）。
 - **需要一張固定的虛構角色臉當參考圖**：AIモデル顔データベース（僅年輕東亞女性，CC0）。
 - **讓 AI 看懂影片**：claude-video；專門拆短影音：hook-lab。

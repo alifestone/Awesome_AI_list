@@ -106,6 +106,7 @@
     - **[hook-lab](https://github.com/hongfamonvAI/hook-lab)** — Claude Code skill：拆解 TikTok／Reels／Shorts 的開場鉤子、腳本結構與爆紅原因，並給小紅書、視頻號的改寫方向。MIT。
 - **虛擬主播 / 2D 虛擬形象**
     - **[Keshin2D](https://github.com/rotejin/Keshin2D)**（rotejin）— 瀏覽器（WebGL2）裡的 2D 角色 avatar：轉頭、視線、眨眼、22 種表情、麥克風母音對嘴、頭髮飾品擺動；滑鼠／網路攝影機（內附 MediaPipe，離線可用）／自動演出驅動，可透明輸出到 OBS。只需 Python 標準函式庫＋瀏覽器。附 partsgen：讓 coding agent 用 Codex CLI 生圖，從一張角色圖做出模型。[線上試玩](https://rotejin.github.io/Keshin2D/)。MIT。⚠️ 做模型只在 Windows 驗證、需 OpenAI 訂閱與 Vulkan GPU，品質尚不穩定；OBS 上未驗證。
+    - **[Live2D Forge](https://github.com/pengx17/live2d-forge)**（pengx17）— 一張角色插圖 → 分層 2K PSD → 單檔 `.k2d` avatar，自動拆圖層、綁定與品管，瀏覽器 WebGPU 播放（頭部轉向、髮束／布料物理、重打光、對嘴、臉部追蹤）。拆圖用 Gemini NanoBanana 3 API（免 GPU）或 See-through（Colab／24 GB GPU）。[線上展示](https://live2d-forge.pages.dev/stage/)。MIT。⚠️ 非 Live2D 官方、不輸出 Cubism 格式；v0.1.0 新專案；圖會送到 Gemini／OpenAI，未設 key 時借用本機已登入的 codex／claude CLI。
 - **角色參考素材**
     - **[AIモデル顔データベース](https://ai-portrait-gallery.pages.dev/)**（あぎ）— 免費 AI 人像參考圖庫，讓生圖／影片的角色臉孔一致：1,499 張 AI 生成的虛構人物（正面大頭照 893、半身生活照 606），依髮型篩選、下載原尺寸 PNG，metadata 已移除。日文網站。CC0 1.0。⚠️ 只有年輕東亞女性；不公開模型與 prompt；網站請求勿直接轉載圖檔。
 - **作品與案例**
@@ -455,3 +456,4 @@
 - 資安的逆向工程區新增 Zword（Rust 寫的 agent 專用反編譯器，附 MCP server，Apache-2.0）。
 - 資安的滲透測試區新增 Shannon（Keygraph 的白箱網頁應用／API 自主滲透測試，只報已實證漏洞，AGPL-3.0）。
 - 學習資源的課程 / 教材區新增 RLCode Reinforcement Learning（一個演算法一個檔案的 PyTorch 強化學習範例，從 Q-Learning 到 PPO 與 Go-Explore，MIT）。
+- 影片製作的虛擬主播 / 2D 虛擬形象區新增 Live2D Forge（一張立繪自動做成 WebGPU 2D avatar，MIT）。
