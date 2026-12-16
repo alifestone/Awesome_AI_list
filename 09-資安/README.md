@@ -126,6 +126,15 @@ BugBase 的 AI 滲透測試 agent：連接一台 Kali 攻擊機，自主執行�
 - 研究沒有固定角色、靠共享黑板協作的多 agent 架構。
 - 在自動探索過程中隨時加入人類判斷（Hint）引導方向。
 
+### [Shannon](Shannon.md)
+
+Keygraph 的白箱網頁應用／API 自主滲透測試 agent：先讀原始碼找攻擊路徑，再對執行中的應用實際發動攻擊，只有做出 PoC 的漏洞才進報告（「No exploit, no report」）；涵蓋 Injection、XSS、SSRF、身分驗證與授權失效。`npx` 一行啟動，在一次性 Docker 容器裡跑，有官方 GitHub Action／GitLab CI，輸出 PDF、Markdown 與 SARIF；BYOK，支援 Claude／ChatGPT 訂閱與本機模型。約 54k stars。⚠️ 會實際改動目標資料，僅限授權的非正式環境；原始碼會送往你設定的 LLM。AGPL-3.0，黑箱測試等功能在商業版。
+
+可以做到：
+- 上線前對自家 staging 應用做有原始碼輔助、附實證的滲透測試。
+- 在 CI 中每次發版或 PR 自動跑，依「已實際利用」的嚴重度擋下發版，結果上傳 GitHub code scanning。
+- 測試需要登入（含 TOTP、Email 驗證）的應用流程。
+
 ## 程式碼漏洞研究 / 弱點掃描
 
 ### [open-kritt](open-kritt.md)
@@ -236,7 +245,7 @@ Cisco 把內部安全評估系統的設計提煉成的開放規格：8 個核心
 ## 怎麼挑
 
 - **分析二進位程式**：Ghidra + GhidraMCP；要一個 MCP 涵蓋原生程式、Electron、APK、WASM 等多種目標：REA；不想裝 Ghidra／IDA、要快速反編譯整個二進位給 agent 查：Zword。
-- **滲透測試**：先從 Pentest Copilot 或 Claude-Red 開始；專做 bug bounty 與外部紅隊、要整套流程到報告：Claude-BugHunter；要多 agent 自主化：Pentest Swarm AI；要有範圍管控與報告的紅隊演練平台：ARES；要有 Web 主控台、資產／漏洞管理的團隊平台：CyberStrikeAI；終端機裡打內網與 AD、要跨 session 記住進度：PentestCode；不分角色、靠共享黑板自主搜尋、可隨時插入人類提示：Cairn。
+- **滲透測試**：先從 Pentest Copilot 或 Claude-Red 開始；專做 bug bounty 與外部紅隊、要整套流程到報告：Claude-BugHunter；要多 agent 自主化：Pentest Swarm AI；要有範圍管控與報告的紅隊演練平台：ARES；要有 Web 主控台、資產／漏洞管理的團隊平台：CyberStrikeAI；終端機裡打內網與 AD、要跨 session 記住進度：PentestCode；不分角色、靠共享黑板自主搜尋、可隨時插入人類提示：Cairn；有原始碼、想在 CI 裡對 staging 網頁應用跑只報已實證漏洞的白箱測試：Shannon。
 - **審查自己的程式碼**：直接在 coding agent 裡跑完整稽核用 Cloudflare Security Audit Skill，要自架平台做大規模 AI 審查用 open-kritt，已知漏洞掃描用 Nuclei，從外部爬網站找外洩密鑰、端點與敏感檔案用 cariddi，JS/TS 相依套件用 CVE Lite CLI；要讓 agent 查某個套件、倉庫或 CVE 的資安情資（是否被利用、誰受影響）用 SecurityContext。
 - **檢查下載的模型檔（GGUF、chat template）有沒有被動手腳**：GGUF Radar。
 - **監控組織在 Hugging Face Hub 上的異常活動**（Enterprise 方案）：Hugging Face Nightwatch。
