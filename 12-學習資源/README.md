@@ -58,6 +58,15 @@ Fareed Khan 的開源教學：用純 PyTorch（不用 `trl`、`peft`、`transfor
 - 逐行看懂 DPO、PPO、GRPO 等後訓練演算法，並用 GSM8K 比較各階段的效果。
 - 用 Streamlit 控制台點選啟動每個訓練階段、看 loss，並和 checkpoint 對話。
 
+### [RLCode Reinforcement Learning](RLCode-Reinforcement-Learning.md)
+
+RLCode 團隊「一個演算法一個檔案」的強化學習範例集，2017 年原版後全面改寫成 PyTorch 2.11＋gymnasium＋uv：Grid World 上的 Policy／Value Iteration、SARSA、Q-Learning、Deep SARSA、REINFORCE，CartPole 上的 DQN、A2C、PPO，Breakout 上的 DQN、PPO，以及 Montezuma's Revenge 的 PPO＋RND 與 Go-Explore。每個檔案開頭附論文出處與更新公式，README 附 Apple Silicon 上的實測訓練時間與分數。MIT，英文。⚠️ 只有程式碼，沒有講義；`wiki/` 安裝指南是 2017 年舊版。
+
+可以做到：
+- 照檔名編號從表格式 RL 讀到 DQN、PPO，每個演算法只看一個短檔案。
+- 在筆電上跑 Grid World／CartPole，用 pygame 看 agent 學習過程。
+- 對照 LLM 後訓練教材裡的 PPO，回頭補傳統 RL 基礎。
+
 ### [The Ultimate MoE Training Handbook](MoE-Training-Handbook.md)
 
 Hugging Face 的 Mixture-of-Experts 訓練長篇手冊（Nouamane Tazi、Leandro von Werra、Thomas Wolf，2026-11）：約 7 萬字、數十個互動圖表，以 Megatron-LM 為主，逐項拆解 router、負載平衡、專家數量與大小、upcycling、all-to-all 通訊與部署，多數設定附自家叢集實驗數據。線上免費閱讀，英文；Space 未標示授權。⚠️ 偏實戰，預設讀者已在 GPU 叢集上訓練過 dense 模型。
@@ -144,6 +153,7 @@ Hugging Face 官方的免費 agent 後訓練課（Sergio Paniego、Ben Burtensha
 - **想用中文有系統地入門 AI agent 概念（設計模式、RAG、MCP、記憶）**：AI Agents for Beginners。
 - **想要一套從數學到 agent 上線的完整路線，或讓 coding agent 當家教**：AI Engineering from Scratch。
 - **想自己從零訓練一個 LLM，連後訓練與 RL 一起學**：Train LLM From Scratch。
+- **想從 Q-Learning 一路讀到 DQN、PPO，看傳統強化學習最精簡的 PyTorch 寫法**：RLCode Reinforcement Learning。
 - **已經會訓練 dense 模型，要在叢集上訓練 MoE**：The Ultimate MoE Training Handbook。
 - **想學模型壓縮與高效推論（量化、剪枝、TinyML、LLM 部署）**：MIT 6.5940 EfficientML。
 - **想從原理學擴散模型與 Stable Diffusion，並用 Diffusers 動手做**：Hugging Face Diffusion Models Course。
