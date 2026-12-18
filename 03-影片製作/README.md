@@ -328,8 +328,6 @@ Claude Opus 5.5 在 Claude Code 裡生成的音樂 MV 原始碼，作者只給�
 - 拿高難度程式化影片／3D prompt 測自己的 agent。
 - 參考 agent 實際交付的逐幀確定性渲染、擷取與配樂流程。
 
-- **[SpokesX](SpokesX.md)**：多品牌空間的 AI 發言人行銷短影音工作台（商業付費 SaaS，US$35/月起），同時於 /tools 提供 15 款免登入、零上傳的純瀏覽器影音預檢工具（含 YouTube  0:00 章節與 Open Graph og:video 社群卡片生成器、VideoObject Schema 校驗器、LUFS 響度計算器與 SRT/VTT 字幕檢測器）。
-
 ## 怎麼挑
 
 - **給主題就要成片**：OpenMontage（功能最全）、MoneyPrinterTurbo（短影音量產）、OpenDirector（自架網頁工作室、有角色與分鏡）、ViMax（點子／劇本／小說都能轉，偏長片）。
@@ -345,3 +343,4 @@ Claude Opus 5.5 在 Claude Code 裡生成的音樂 MV 原始碼，作者只給�
 - **要一個在瀏覽器裡即時動的 2D 虛擬形象（直播、VTuber），或想從一張角色圖做出可動模型**：Keshin2D（WebGL2、可輸出到 OBS）；要全自動拆圖層、綁定並有布料物理與重打光，用 Live2D Forge（WebGPU，需 Gemini API 或 GPU）。
 - **需要一張固定的虛構角色臉當參考圖**：AIモデル顔データベース（僅年輕東亞女性，CC0）。
 - **讓 AI 看懂影片**：claude-video；專門拆短影音：hook-lab。
+- **[SpokesX](SpokesX.md)**：多品牌空間的 AI 發言人行銷短影音工作台（商業付費 SaaS，年付 US$35/月起），同時於 `/tools` 提供 15 款免登入、零上傳的純瀏覽器影音預檢工具（含 YouTube `00:00` 章節與 Open Graph `og:video` 社群卡片生成器、`VideoObject` Schema 校驗器、`LUFS` 響度計算器與 SRT/VTT 字幕檢測器）。
