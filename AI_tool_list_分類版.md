@@ -91,6 +91,7 @@
 - **剪輯 / 處理**
     - **[ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill)** — 給 coding agent 的本地 FFmpeg 剪輯 skill：剪接、字幕、響度、調色、平台交付檢查等 42 個工具，也可當 MCP。
     - **[ChatCut](https://github.com/ChatCut-Inc/agent-plugin)** — 線上對話式剪輯服務；agent-plugin 讓 coding agent 透過 MCP 直接改 ChatCut 雲端專案的時間軸。商業服務。
+    - **[SpokesX](https://www.spokesx.com)**（[免費工具集](https://www.spokesx.com/tools)）— 多品牌空間 AI 發言人行銷影片工作台（數位人演講＋實拍素材＋提示詞 B-Roll 分鏡與多語匯出；商業付費 SaaS，年付 US$35/月起），另附 15 款免登入、零上傳純瀏覽器影音工具（YouTube `00:00` 章節與 Open Graph `og:video` 卡片生成、`VideoObject` Schema、`LUFS` 響度、HTML5 `<video>` LCP 碼率與 SRT/VTT 字幕可讀性檢測）。
     - **[Palmier Pro](https://github.com/palmier-io/palmier-pro)** — 為 AI 打造的 macOS 剪輯軟體，內建 AI 生成並開放 MCP，agent 和人可以編輯同一條時間軸。⚠️ v0.7.6 之後改為專有授權。
     - **[FilmCraft](https://github.com/storytold/filmcraft)** — 純 Rust 開源非線性剪輯軟體（alpha），每個操作都是 agent 可呼叫的命令，UI、CLI 與 MCP 共用；內建調色、特效、混音與字幕。MIT 或 Apache-2.0。⚠️ 尚不能開啟 .prproj。
 - **AI 影片生成**
