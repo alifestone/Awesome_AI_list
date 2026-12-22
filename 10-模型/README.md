@@ -47,6 +47,15 @@ Thinking Machines Lab 的 26.4B MoE 多模態模型（啟用 3.4B），中間 12
 - 讀螢幕截圖做電腦操作、讀文件與圖表。
 - 記憶體不夠時改用 Unsloth GGUF（Q4 約 18 GB，1-bit 約 8 GB，品質遞減）。
 
+### [Muse Glimmer 1.5](Muse-Glimmer-1.5.md)
+
+Meta 的約 30B 稠密多模態模型，可讀文字、圖片與影片，1M context，專為本機 coding 與 agent 設計。官方 4-bit 版約 16–17.4 GB，適合 24 GB 顯卡或 32 GB Mac。模型卡列 AA Intelligence Index 34（v5.0.2）、DeepSWE 74.1，高於 Inkling 2 Mini 與 Qwen4-35B-A3B。Apache-2.0，另附使用政策。⚠️ 事實知識弱、常拒答；顯存不足時速度掉很多。
+
+可以做到：
+- 單張 24 GB 顯卡離線跑 coding／終端機 agent 與電腦操作，`ollama run muse-glimmer-1.5` 即可開始。
+- 繁體中文輸出：CyberQ 實測 30 個樣本沒有混入簡體字。
+- 16 GB 顯卡用 Unsloth Q4 版勉強可跑（32K context 約 26 tok/s，看圖很慢）。
+
 ## 程式碼模型
 
 ### [FrogNano-4B-2609](FrogNano-4B-2609.md)
@@ -150,7 +159,7 @@ MiniMax 從影音模型 MiniMax-H3 衍生的 33.1B 文生圖 + 圖像編輯模�
 
 ## 怎麼挑
 
-- **筆電上跑最強的**：Bonsai 2；有 32 GB 記憶體、要跑 agent 或看圖：Inkling 2 Mini；記憶體更少：Qwythos-9B。
+- **筆電上跑最強的**：Bonsai 2；有 32 GB 記憶體、要跑 agent 或看圖：Inkling 2 Mini；**有 24 GB 顯卡**、要跑 coding agent 或寫繁體中文：Muse Glimmer 1.5；記憶體更少：Qwythos-9B。
 - **自架 coding／終端機 agent 模型**：DaisyRose-27B；**程式碼研究**：FrogNano；**本機資安分析**：OrcaCyber Nano 1.0；**多模型系統裡的小幫手**（路由、RAG、子 agent）：Mellum2。
 - **手機或嵌入式裝置**：Needle；**搜尋與 RAG**：EmbeddingGemma 2。
 - **只用 CPU 把 PDF／掃描檔轉 Markdown**：Indra OCR（手寫、複雜表格、老舊掃描效果差；注意商用門檻）。

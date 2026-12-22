@@ -249,6 +249,7 @@
     - **[Ornith 1.5](https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B-GGUF)**（DeepReinforce）— 開放權重家族（397B／35B-A3B MoE／9B，另有手機用 9B-Mobile），提供 9B 與 35B-A3B 的 GGUF（[9B](https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF)），256K context，MIT。基準皆官方自報。
     - **[Mellum2](https://huggingface.co/blog/JetBrains/mellum2-launch)**（JetBrains）— 12B MoE（每 token 啟用 2.5B），適合路由、RAG、子 agent 與私有部署。Apache 2.0。
     - **[Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini)**（Thinking Machines Lab）— 26.4B MoE 多模態模型（啟用 3.4B），中間 12 層迴圈三次、等效約 5.4B 啟用；官方檢查點約 20 GB（NVFP4＋MXFP8），32 GB 以上 Mac／DGX Spark 可跑，1M context；Ollama、llama.cpp、MLX、vLLM、SGLang 支援，Unsloth 有 GGUF。官方自報 SWE-bench Verified 79.2%、DeepSWE 48.2%。Apache-2.0。⚠️ 事實知識與中文較弱；用工具時可能未經確認就刪改檔案。
+    - **[Muse Glimmer 1.5](https://huggingface.co/collections/meta-models/muse-glimmer-15)**（Meta）— 約 30B 稠密多模態模型（文字／圖片／影片輸入），1M context，主打本機 coding 與 agent；官方 INT4／NVFP4 版約 16–17.4 GB，24 GB 顯卡或 32 GB Mac 可跑，附 DFlash-2 推測解碼；Ollama、llama.cpp、vLLM、SGLang。模型卡列 AA Index v5.0.2 34、DeepSWE 74.1。Apache-2.0，另附使用政策。⚠️ 事實知識弱、常拒答；顯存不足時速度大降。
 - **程式碼模型**
     - **[FrogNano-4B-2609](https://huggingface.co/microsoft/FrogNano-4B-2609)**（Microsoft）— 從 Qwen3.5-4B 經 RL 訓練的小型程式代理模型，需搭配 Leaf 工具框架；官方自報 SWE-bench Verified 61.5%。
     - **[DaisyRose-27B](https://huggingface.co/RadixArk/DaisyRose-27B)**（RadixArk）— Qwen3.8-27B 只用 RL 訓練約 1,200 個長程 agent 任務，架構與模板不變、可直接替換基底，保留讀圖與 256K context；官方自報 Terminal Bench 4.1 從 5.6 到 12.0（基底分數實為 4.0 版），其餘基準小幅進步。BF16／FP8／NVFP4，社群有 GGUF。Apache-2.0。
@@ -459,3 +460,4 @@
 - 學習資源的課程 / 教材區新增 RLCode Reinforcement Learning（一個演算法一個檔案的 PyTorch 強化學習範例，從 Q-Learning 到 PPO 與 Go-Explore，MIT）。
 - 影片製作的虛擬主播 / 2D 虛擬形象區新增 Live2D Forge（一張立繪自動做成 WebGPU 2D avatar，MIT）。
 - 資安的滲透測試區新增 Decepticon（Bitter Security 的多 agent 自主紅隊 agent，完整 kill chain 含 C2，Apache-2.0）。
+- 模型的本地可跑通用 / 推理模型區新增 Muse Glimmer 1.5（Meta 的 30B 稠密多模態模型，24 GB 顯卡可跑，Apache-2.0）。
