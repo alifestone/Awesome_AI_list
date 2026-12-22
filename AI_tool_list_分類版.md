@@ -65,6 +65,7 @@
     - **[SuperSplat](https://github.com/playcanvas/supersplat)** — 瀏覽器內檢視、編輯、最佳化並發布 3D 高斯點雲的開源編輯器。
     - **[3D Model Anything](https://github.com/wesbos/3d-model-anything)**（Wes Bos）— iPhone LiDAR app 掃房間（RoomPlan、網格、帶位姿照片、深度），再用附的 scan-to-threejs skill 讓 agent 重建成可編輯的 Three.js 場景，並以同機位渲染對照原照片反覆修正；附檢視器與辦公室示範。程式碼與 skill 為 MIT。⚠️ 需 LiDAR iPhone、自行 Xcode 建置；只針對室內。
     - **[SHARP](https://github.com/apple/ml-sharp)**（Apple，ICLR 2026）— 單張照片一次前饋、一般 GPU 不到一秒推論出整個場景的公制尺度 3D 高斯點雲（`.ply`），可在原機位附近即時渲染新視角；官方稱 LPIPS 比先前最佳降 25–34%（自評）。預測可跑 CPU／CUDA／MPS，渲染影片限 CUDA。程式碼寬鬆授權。⚠️ 權重僅限非商業研究。
+    - **[Difix3D+](https://github.com/nv-tlabs/Difix3D)**（NVIDIA，CVPR 2025 Oral）— 用單步擴散模型修復 NeRF／3DGS 新視角的漂浮物、破洞與模糊，可在重建途中蒸餾回 3D，或在渲染後逐張修；附 nerfstudio、gsplat 範例。⚠️ 限非商業；官方已視為上一代，建議改用可商用的後繼版 [Fixer](https://github.com/nv-tlabs/Fixer)。
 
 ---
 
@@ -461,3 +462,4 @@
 - 影片製作的虛擬主播 / 2D 虛擬形象區新增 Live2D Forge（一張立繪自動做成 WebGPU 2D avatar，MIT）。
 - 資安的滲透測試區新增 Decepticon（Bitter Security 的多 agent 自主紅隊 agent，完整 kill chain 含 C2，Apache-2.0）。
 - 模型的本地可跑通用 / 推理模型區新增 Muse Glimmer 1.5（Meta 的 30B 稠密多模態模型，24 GB 顯卡可跑，Apache-2.0）。
+- 3D 建模與生成的 3D 重建與高斯點雲區新增 Difix3D+（NVIDIA 用單步擴散模型修復 NeRF／3DGS 瑕疵，限非商業；後繼版為 Fixer）。

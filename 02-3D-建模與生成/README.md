@@ -283,6 +283,15 @@ Apple 的單目新視角合成模型（ICLR 2026）：一張照片一次前饋�
 - 用 `sharp predict --render` 從單張關鍵幀輸出相機軌跡影片。
 - 輸出的 `.ply` 直接丟進 SuperSplat 檢視、清理與發布。
 
+### [Difix3D+](Difix3D+.md)
+
+NVIDIA 的 3D 重建修復工具（CVPR 2025 Oral）：用單步擴散模型清掉 NeRF／3DGS 在新視角的漂浮物、破洞與模糊，可在訓練途中把修好的畫面蒸餾回 3D，也可在渲染後逐張修。附 nerfstudio 與 gsplat 範例。⚠️ 限非商業；官方已視為上一代，建議改用更快、可商用的後繼版 [Fixer](https://github.com/nv-tlabs/Fixer)。
+
+可以做到：
+- 改善拍攝不足、鏡頭一偏離就破圖的 3DGS／NeRF 場景。
+- 附一張乾淨的參考照片，引導修復單張渲染圖。
+- 用自己的「瑕疵圖／乾淨圖」配對資料微調。
+
 ## 怎麼挑
 
 - 要**精確、可製造的工程模型**：FreeCAD MCP、Rhino MCP、MAC，或在 OpenUSD 管線裡用 USD BRep；想讓自己的 agent 一路做到製造檢查、工程圖與送印，用 text-to-cad。
@@ -293,6 +302,6 @@ Apple 的單目新視角合成模型（ICLR 2026）：一張照片一次前饋�
 - 要**單圖直接生成 3D 高斯點雲**（不是網格）：Idol（約 8 GB 顯存；注意相依編碼器的授權），生成後可用 SuperSplat 清理與發布。
 - 要**整個可探索場景**：World Labs（商業服務）或 HY-World 2.0（開源，需多張 GPU）。
 - 要**可用鍵盤滑鼠即時操控的互動世界／遊戲畫面**：Matrix-Game（消費級顯卡可跑 4.0）；有 8 卡 NVLink 叢集、要研究引擎＋生成式渲染：StreamRender-H3。
-- 要**從真實場景重建**：要寫實外觀（點雲）用 3DGS for model city；要把房間做成可編輯的 Three.js 幾何，用 3D Model Anything（需 LiDAR iPhone）；只有**一張照片**、想做小幅鏡頭移動的場景：SHARP（不到一秒；權重限非商業研究）；重建後要清理、壓縮、發布點雲：SuperSplat。
+- 要**從真實場景重建**：要寫實外觀（點雲）用 3DGS for model city；要把房間做成可編輯的 Three.js 幾何，用 3D Model Anything（需 LiDAR iPhone）；只有**一張照片**、想做小幅鏡頭移動的場景：SHARP（不到一秒；權重限非商業研究）；重建後要清理、壓縮、發布點雲：SuperSplat；**新視角有瑕疵、破圖**，要用 AI 修：Difix3D+（限非商業，附 nerfstudio／gsplat 範例），商用或新專案用其後繼版 Fixer。
 - 要**網頁上的互動 3D**：見 [🎨 設計 / 前端](../04-設計---前端/) 的網頁 3D（three.js、Anatomy）。
 - 要**做遊戲**：見 [🎮 遊戲引擎 × Agent](../13-遊戲引擎-×-Agent/)。
