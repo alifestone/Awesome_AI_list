@@ -1,6 +1,6 @@
 # 🔐 資安
 
-AI 輔助的資安工具：逆向工程、滲透測試、程式碼漏洞研究與弱點掃描、模型檔供應鏈掃描、威脅偵測與監控，AI agent 的提示注入攻防評測，以及 AI agent 的安全規格。LLM 應用的紅隊測試工具 Promptfoo 在 [🧠 Agent 框架與編排](../06-Agent-框架與編排/) 的「LLM 評測」。
+AI 輔助的資安工具：逆向工程、滲透測試、程式碼漏洞研究與弱點掃描、模型檔供應鏈掃描、威脅偵測與監控，LLM 紅隊與 agent 提示注入評測，以及 AI agent 的安全規格。同樣能做紅隊測試的 Promptfoo 在 [🧠 Agent 框架與編排](../06-Agent-框架與編排/) 的「LLM 評測」。
 
 > ⚠️ 這裡許多工具是雙重用途，**只能用在你擁有或取得書面授權的系統上**。收錄目的是防禦、教學與合法授權測試。
 
@@ -230,7 +230,16 @@ Hugging Face 給 Enterprise 客戶的付費加購服務：資安 agent 即時掃
 - 私有倉庫被意外或惡意公開時，馬上知道是誰、從哪裡、有沒有外部下載。
 - 讓 agent 先讀完 Hub 活動紀錄，只把值得處理的事件推給資安團隊。
 
-## AI agent 提示注入攻防評測
+## LLM 紅隊與提示注入評測
+
+### [garak](garak.md)
+
+NVIDIA 官方的 LLM 弱點掃描器，定位像 LLM 版的 nmap：190 多個探針自動測越獄、提示注入、資料外洩、惡意程式生成、套件幻覺與 agent 工具濫用，再輸出通過率與 HTML 報告。可測 Hugging Face、Ollama、GGUF 本機模型、各家雲端 API，或任何 REST 端點。約 12.8k stars。Apache-2.0。⚠️ 只測有授權的目標；全套掃描可能要數小時，分數不能當基準互比。
+
+可以做到：
+- 選模型或上線前，一行指令掃出越獄、提示注入等弱點。
+- 換模型、微調或改護欄後，用同一組探針比較前後差異。
+- 依 OWASP LLM Top 10 等分類挑選探針、產出報告。
 
 ### [AgentDojo](AgentDojo.md)
 
@@ -258,7 +267,7 @@ Cisco 把內部安全評估系統的設計提煉成的開放規格：8 個核心
 - **審查自己的程式碼**：直接在 coding agent 裡跑完整稽核用 Cloudflare Security Audit Skill，要自架平台做大規模 AI 審查用 open-kritt，已知漏洞掃描用 Nuclei，從外部爬網站找外洩密鑰、端點與敏感檔案用 cariddi，JS/TS 相依套件用 CVE Lite CLI；要讓 agent 查某個套件、倉庫或 CVE 的資安情資（是否被利用、誰受影響）用 SecurityContext。
 - **檢查下載的模型檔（GGUF、chat template）有沒有被動手腳**：GGUF Radar。
 - **監控組織在 Hugging Face Hub 上的異常活動**（Enterprise 方案）：Hugging Face Nightwatch。
-- **測試自己的 LLM 應用（紅隊）**：[Promptfoo](../06-Agent-框架與編排/Promptfoo.md)，和偏品質評測的 [DeepEval](../06-Agent-框架與編排/DeepEval.md) 一起放在 Agent 框架類的「LLM 評測」。
+- **測試自己的 LLM 應用（紅隊）**：想用現成的大量攻擊探針直接掃模型或端點：garak；想用 YAML 自訂測試案例、連品質一起評：[Promptfoo](../06-Agent-框架與編排/Promptfoo.md)，和偏品質評測的 [DeepEval](../06-Agent-框架與編排/DeepEval.md) 一起放在 Agent 框架類的「LLM 評測」。
 - **想在本機用不上雲的資安專用模型**：[OrcaCyber Nano 1.0](../10-模型/OrcaCyber-Nano-1.0.md)（在模型類）。
-- **量測 agent 抵抗提示注入的能力、比較防禦方法**：AgentDojo（研究用基準）；對自己的應用做紅隊測試則用 Promptfoo。
+- **量測 agent 抵抗提示注入的能力、比較防禦方法**：AgentDojo（研究用基準）；對自己的應用做紅隊測試則用 garak 或 Promptfoo。
 - **設計 AI 資安系統**：Foundry Security Spec；skill 發布前的安全政策可參考 [yao-meta-skill](../06-Agent-框架與編排/yao-meta-skill.md)。

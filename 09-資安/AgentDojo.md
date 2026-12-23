@@ -1,6 +1,6 @@
 # AgentDojo
 
-- **分類**：資安 / AI agent 提示注入攻防評測（測量 LLM agent 在工具回傳內容被下毒時，還能不能完成任務、會不會被劫持去做攻擊者要的事）
+- **分類**：資安 / LLM 紅隊與提示注入評測（測量 LLM agent 在工具回傳內容被下毒時，還能不能完成任務、會不會被劫持去做攻擊者要的事）
 - **連結**：https://github.com/ethz-spylab/agentdojo
 - **論文**：https://arxiv.org/abs/2406.13352
 - **文件與結果**：https://agentdojo.spylab.ai/ ／ https://agentdojo.spylab.ai/results/
@@ -90,6 +90,7 @@ API 金鑰放在環境變數或 `.env`。倉庫另附 `util_scripts/run_vllm.sh`
 ## 相關工具
 
 - [Promptfoo](../06-Agent-框架與編排/Promptfoo.md)：對自己的 LLM 應用做紅隊測試（含提示注入）；AgentDojo 則是固定情境的研究用基準
+- [garak](garak.md)：用現成探針掃描 LLM 弱點（越獄、提示注入、資料外洩等）
 - [DeepEval](../06-Agent-框架與編排/DeepEval.md)：偏品質的 LLM／agent 評測
 - [Foundry Security Spec](./Foundry-Security-Spec.md)：設計 AI 安全評估系統的規格
 - ProtectAI `deberta-v3-base-prompt-injection-v2`：AgentDojo 內建偵測器使用的分類模型

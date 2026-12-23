@@ -87,7 +87,8 @@ promptfoo redteam report               # 檢視報告
 - [Pentest Copilot](../09-資安/Pentest-Copilot.md)、[ARTEX](../09-資安/ARTEX.md)：用 AI 測試傳統系統（Promptfoo 則是測試 AI 系統本身）
 - [AgentDojo](../09-資安/AgentDojo.md)：評測 agent 抵抗間接提示注入的研究用基準（固定模擬情境、內建攻擊與防禦）
 - [DeepEval](DeepEval.md)：Python／Pytest 風格的 LLM 評測框架，agent 與 RAG 指標較多
-- 同類 LLM 紅隊工具：garak、PyRIT（僅供參考，本條目未查證其細節）
+- [garak](../09-資安/garak.md)：NVIDIA 的 LLM 弱點掃描器，用現成的大量探針直接掃模型或端點
+- 同類 LLM 紅隊工具：PyRIT（僅供參考，本條目未查證其細節）
 
 ## 資料來源
 

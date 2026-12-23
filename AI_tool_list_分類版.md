@@ -235,7 +235,8 @@
     - **[GGUF Radar](https://github.com/Root0ne/gguf-radar)** — 不執行模型就檢查 GGUF 檔是否在權重後、padding 或 zero-scale 區塊藏資料，以及 chat template 是否被下毒（agent 隱藏指令、觸發字後門、SSTI）；也查 Safetensors／PyTorch 的模板檔。可只抓檔頭檔尾掃 Hugging Face 倉庫，`sanitize` 重建權重相同的乾淨副本，附 YARA 規則，退出碼可卡 CI。v0.1.x 新專案。MIT。
 - **威脅偵測 / 監控**
     - **[Hugging Face Nightwatch](https://huggingface.co/docs/hub/en/enterprise-nightwatch)**（Hugging Face）— Hub Enterprise 的付費加購「Proactive Agent Security」服務：資安 agent 即時掃描組織的 Hub 活動紀錄並對照外部 OSINT，偵測 token 外洩後大量讀取私有倉庫、私有資料集被異常公開等，透過 Slack 或組織的資安事件系統告警。託管服務，價格需洽業務。
-- **AI agent 提示注入攻防評測**
+- **LLM 紅隊與提示注入評測**
+    - **[garak](https://github.com/NVIDIA/garak)**（NVIDIA；[文件](https://reference.garak.ai/)）— LLM 弱點掃描器，定位像 LLM 版的 nmap：190 多個探針測越獄、提示注入、資料外洩、惡意程式生成、套件幻覺與 agent 工具濫用，輸出 JSONL／HTML 報告並可依 OWASP LLM Top 10 分組；目標可以是 Hugging Face、Ollama、GGUF、各家雲端 API 或任何 REST 端點。Apache-2.0。⚠️ 僅限授權目標；全套掃描耗時，分數不能當基準互比。
     - **[AgentDojo](https://github.com/ethz-spylab/agentdojo)**（ETH Zurich SPY Lab）— 評測 LLM agent 抵抗間接提示注入的動態環境（NeurIPS 2024）：workspace、slack、travel、banking 四個模擬題組，97 個使用者任務、629 個安全測試案例，量 Utility、受攻擊下的 Utility 與攻擊成功率；內建多種攻擊與防禦（tool_filter、spotlighting、PI 偵測器等），可自訂題組、攻擊與 pipeline。MIT。⚠️ 跑全套要大量 API 呼叫；內建模型清單停在 2025 年上半，新模型走 OpenAI 相容端點。
 - **AI agent 安全規格 / 治理**
     - **[Foundry Security Spec](https://github.com/CiscoDevNet/foundry-security-spec)**（Cisco）— 打造 agentic 安全評估系統的開放規格：8 個核心 agent 角色、11 條憲章原則，搭配 spec-kit 產生實作。不是現成工具。CC BY 4.0。
@@ -463,3 +464,4 @@
 - 資安的滲透測試區新增 Decepticon（Bitter Security 的多 agent 自主紅隊 agent，完整 kill chain 含 C2，Apache-2.0）。
 - 模型的本地可跑通用 / 推理模型區新增 Muse Glimmer 1.5（Meta 的 30B 稠密多模態模型，24 GB 顯卡可跑，Apache-2.0）。
 - 3D 建模與生成的 3D 重建與高斯點雲區新增 Difix3D+（NVIDIA 用單步擴散模型修復 NeRF／3DGS 瑕疵，限非商業；後繼版為 Fixer）。
+- 資安的「AI agent 提示注入攻防評測」改名「LLM 紅隊與提示注入評測」，新增 garak（NVIDIA 的 LLM 弱點掃描器，Apache-2.0）。
