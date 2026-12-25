@@ -224,6 +224,7 @@
     - **[Cairn](https://github.com/oritera/Cairn)** — 通用 AI 狀態空間搜尋引擎，首先用在自主滲透測試／CTF：agent 不分角色，只透過共享的事實－意圖圖（黑板）協作，可隨時注入人類提示；worker 用 Claude Code、Codex 或 Pi。騰訊雲黑客松 AI 滲透測試賽唯一全解（54/54）。⚠️ 雙重用途，僅限授權測試。AGPL-3.0，商用另購授權。
     - **[Shannon](https://github.com/KeygraphHQ/shannon)**（Keygraph）— 白箱網頁應用／API 自主滲透測試 agent：讀原始碼找攻擊路徑，再對執行中的應用實際攻擊，只回報做出 PoC 的漏洞；涵蓋 Injection、XSS、SSRF、身分驗證與授權失效。`npx @keygraph/shannon` 啟動、一次性 Docker 容器執行，有 GitHub Action／GitLab CI，輸出 PDF、Markdown、SARIF；BYOK，支援本機模型。⚠️ 會改動目標資料，僅限授權的非正式環境。AGPL-3.0，黑箱測試等在商業版。
     - **[Decepticon](https://github.com/BitterSecurity/Decepticon)**（Bitter Security）— 多 agent 自主紅隊 agent：16 個依 kill chain 分工的 agent 在 Kali 沙箱裡執行，可自行啟動 Sliver C2、BloodHound、逆向工具；有 RoE 範圍檢查、Neo4j 攻擊知識圖、Web 儀表板與 MCP。BYOK，支援 Ollama。⚠️ 高度雙重用途，需 Docker socket 權限，建議只在隔離 VM 跑；發版頻繁、尚不穩定。Apache-2.0，官網另有付費方案。
+    - **[OpenHack](https://github.com/openhackai/OpenHack)** — 本機 AI 資安掃描器：原始碼審查加上網頁應用滲透測試，後者在 Docker 沙箱執行，發現經另一個 agent 重現並實跑 PoC。原始碼掃描可用 Codex／Claude Code 訂閱或本機模型；滲透測試需 OpenAI 或 OpenAI 相容端點。⚠️ 雙重用途，僅限授權的非正式環境；引擎容器需 Docker socket。AGPL-3.0，官網另有企業版。
 - **程式碼漏洞研究 / 弱點掃描**
     - **[open-kritt](https://github.com/Kritt-ai/open-kritt)** — 自架的 AI 漏洞研究平台：把研究拆成小任務，交給 Codex／Claude Code 平行執行，再驗證、排序與去重。AGPL-3.0。
     - **[Cloudflare Security Audit Skill](https://github.com/cloudflare/security-audit-skill)**（Cloudflare）— coding agent 資安稽核 skill，其內部漏洞挖掘 harness 的起點：偵查 → 依覆蓋率帳本分派 hunter → 對抗式驗證 → 結構化 `findings.json` → 獨立複核 → 報告；預設只給指引，明確要求才跑完整稽核。執行目標程式碼前要求 OS 層級沙箱。MIT。
@@ -465,3 +466,4 @@
 - 模型的本地可跑通用 / 推理模型區新增 Muse Glimmer 1.5（Meta 的 30B 稠密多模態模型，24 GB 顯卡可跑，Apache-2.0）。
 - 3D 建模與生成的 3D 重建與高斯點雲區新增 Difix3D+（NVIDIA 用單步擴散模型修復 NeRF／3DGS 瑕疵，限非商業；後繼版為 Fixer）。
 - 資安的「AI agent 提示注入攻防評測」改名「LLM 紅隊與提示注入評測」，新增 garak（NVIDIA 的 LLM 弱點掃描器，Apache-2.0）。
+- 資安的滲透測試區新增 OpenHack（本機原始碼掃描＋網頁應用滲透測試，發現附實跑過的 PoC，AGPL-3.0）。

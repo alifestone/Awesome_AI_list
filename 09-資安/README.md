@@ -144,6 +144,14 @@ Bitter Security 的多 agent 自主紅隊 agent：16 個依 kill chain 分工的
 - 在實驗環境研究自主攻擊 agent，並用 Blue Cell 同時觀察防守方看到什麼。
 - 打 HTB、Metasploitable 等靶機與 CTF。
 
+### [OpenHack](OpenHack.md)
+
+本機 AI 資安掃描器，一個儀表板同時做原始碼審查與網頁應用滲透測試：滲透測試在 Docker 沙箱裡跑，每個發現都由另一個 agent 重現，並實際執行 PoC 與對照組。流量帶可辨識的標頭，可設時間與花費上限。原始碼掃描可用 Codex／Claude Code 訂閱或本機模型；滲透測試需要 OpenAI 或 OpenAI 相容端點。約 5.9k stars。⚠️ 雙重用途，可能改動目標資料；引擎容器需要 Docker socket。AGPL-3.0，官網另有企業版。
+
+可以做到：
+- 委外測試前先掃一輪自己的程式碼，或在 CI 依嚴重度擋下版本。
+- 只給網址，對授權的 staging 網頁應用做黑箱滲透測試，拿到附 PoC 的報告。
+
 ## 程式碼漏洞研究 / 弱點掃描
 
 ### [open-kritt](open-kritt.md)
@@ -263,7 +271,7 @@ Cisco 把內部安全評估系統的設計提煉成的開放規格：8 個核心
 ## 怎麼挑
 
 - **分析二進位程式**：Ghidra + GhidraMCP；要一個 MCP 涵蓋原生程式、Electron、APK、WASM 等多種目標：REA；不想裝 Ghidra／IDA、要快速反編譯整個二進位給 agent 查：Zword。
-- **滲透測試**：先從 Pentest Copilot 或 Claude-Red 開始；專做 bug bounty 與外部紅隊、要整套流程到報告：Claude-BugHunter；要多 agent 自主化：Pentest Swarm AI；要有範圍管控與報告的紅隊演練平台：ARES；要有 Web 主控台、資產／漏洞管理的團隊平台：CyberStrikeAI；終端機裡打內網與 AD、要跨 session 記住進度：PentestCode；不分角色、靠共享黑板自主搜尋、可隨時插入人類提示：Cairn；有原始碼、想在 CI 裡對 staging 網頁應用跑只報已實證漏洞的白箱測試：Shannon；要完整 kill chain、含 C2 與 AD／雲端的自主紅隊演練（在隔離環境）：Decepticon。
+- **滲透測試**：先從 Pentest Copilot 或 Claude-Red 開始；專做 bug bounty 與外部紅隊、要整套流程到報告：Claude-BugHunter；要多 agent 自主化：Pentest Swarm AI；要有範圍管控與報告的紅隊演練平台：ARES；要有 Web 主控台、資產／漏洞管理的團隊平台：CyberStrikeAI；終端機裡打內網與 AD、要跨 session 記住進度：PentestCode；不分角色、靠共享黑板自主搜尋、可隨時插入人類提示：Cairn；有原始碼、想在 CI 裡對 staging 網頁應用跑只報已實證漏洞的白箱測試：Shannon；要完整 kill chain、含 C2 與 AD／雲端的自主紅隊演練（在隔離環境）：Decepticon；想用同一個本機儀表板做原始碼掃描與黑箱網頁滲透測試：OpenHack。
 - **審查自己的程式碼**：直接在 coding agent 裡跑完整稽核用 Cloudflare Security Audit Skill，要自架平台做大規模 AI 審查用 open-kritt，已知漏洞掃描用 Nuclei，從外部爬網站找外洩密鑰、端點與敏感檔案用 cariddi，JS/TS 相依套件用 CVE Lite CLI；要讓 agent 查某個套件、倉庫或 CVE 的資安情資（是否被利用、誰受影響）用 SecurityContext。
 - **檢查下載的模型檔（GGUF、chat template）有沒有被動手腳**：GGUF Radar。
 - **監控組織在 Hugging Face Hub 上的異常活動**（Enterprise 方案）：Hugging Face Nightwatch。
