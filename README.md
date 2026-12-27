@@ -29,6 +29,7 @@
 | [🎮 遊戲引擎 × Agent](13-遊戲引擎-×-Agent/) | [Unity MCP](13-遊戲引擎-×-Agent/Unity-MCP.md)・[Godot AI](13-遊戲引擎-×-Agent/Godot-AI.md)・[Unreal Engine MCP](13-遊戲引擎-×-Agent/Unreal-Engine-MCP.md)・[Unreal Engine Skills for Claude Code](13-遊戲引擎-×-Agent/Unreal-Engine-Skills-for-Claude-Code.md)・[PlayCanvas Editor MCP](13-遊戲引擎-×-Agent/PlayCanvas-Editor-MCP.md)・[awesome-gamedev-agent-skills](13-遊戲引擎-×-Agent/awesome-gamedev-agent-skills.md)・[Claude Code Game Studios](13-遊戲引擎-×-Agent/Claude-Code-Game-Studios.md) |
 | [🗂️ RAG、知識庫與記憶](14-RAG-知識庫與記憶/) | [AnythingLLM](14-RAG-知識庫與記憶/AnythingLLM.md)・[RAG-Anything](14-RAG-知識庫與記憶/RAG-Anything.md)・[notebooklm-py](14-RAG-知識庫與記憶/notebooklm-py.md)・[Cognee](14-RAG-知識庫與記憶/cognee.md)・[TencentDB Agent Memory](14-RAG-知識庫與記憶/TencentDB-Agent-Memory.md)・[turbovec](14-RAG-知識庫與記憶/turbovec.md) |
 | [👁️ 電腦視覺](15-電腦視覺/) | [Kornia](15-電腦視覺/Kornia.md)・[LingBot-Map](15-電腦視覺/LingBot-Map.md)・[Agentic Geometric Perception](15-電腦視覺/Agentic-Geometric-Perception.md) |
+| [📄 論文](16-論文/) | [MimicNow](16-論文/MimicNow.md) |
 
 ### 條目格式
 
@@ -91,6 +92,7 @@ A categorized list of AI tools, models, and learning resources, grouped by purpo
 | [🎮 Game Engines × Agents](13-遊戲引擎-×-Agent/) | [Unity MCP](13-遊戲引擎-×-Agent/Unity-MCP.md) · [Godot AI](13-遊戲引擎-×-Agent/Godot-AI.md) · [Unreal Engine MCP](13-遊戲引擎-×-Agent/Unreal-Engine-MCP.md) · [Unreal Engine Skills for Claude Code](13-遊戲引擎-×-Agent/Unreal-Engine-Skills-for-Claude-Code.md) · [PlayCanvas Editor MCP](13-遊戲引擎-×-Agent/PlayCanvas-Editor-MCP.md) · [awesome-gamedev-agent-skills](13-遊戲引擎-×-Agent/awesome-gamedev-agent-skills.md) · [Claude Code Game Studios](13-遊戲引擎-×-Agent/Claude-Code-Game-Studios.md) |
 | [🗂️ RAG, Knowledge Bases & Memory](14-RAG-知識庫與記憶/) | [AnythingLLM](14-RAG-知識庫與記憶/AnythingLLM.md) · [RAG-Anything](14-RAG-知識庫與記憶/RAG-Anything.md) · [notebooklm-py](14-RAG-知識庫與記憶/notebooklm-py.md) · [Cognee](14-RAG-知識庫與記憶/cognee.md) · [TencentDB Agent Memory](14-RAG-知識庫與記憶/TencentDB-Agent-Memory.md) · [turbovec](14-RAG-知識庫與記憶/turbovec.md) |
 | [👁️ Computer Vision](15-電腦視覺/) | [Kornia](15-電腦視覺/Kornia.md) · [LingBot-Map](15-電腦視覺/LingBot-Map.md) · [Agentic Geometric Perception](15-電腦視覺/Agentic-Geometric-Perception.md) |
+| [📄 Papers](16-論文/) | [MimicNow](16-論文/MimicNow.md) |
 
 ### Entry format
 

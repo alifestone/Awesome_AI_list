@@ -352,6 +352,11 @@
 - **Agentic 幾何感知**
     - **[Agentic Geometric Perception](https://arxiv.org/abs/2612.06322)**（NVIDIA 等，arXiv 2612.06322；[專案頁](https://agentic-geometric-perception.github.io)）— 讓 coding agent（Claude Code、Codex 等）針對每筆輸入寫程式，組合 VGGT、MoGe、CoTracker、SAM 3、COLMAP 等現有方法；12 種幾何感知任務的 16 個設定中，作者報告 15 個勝過現有最強方法（最多 5.8 倍）。⚠️ 只有論文、尚未釋出程式碼；每個樣本要幾分鐘到幾十分鐘。
 
+## 📄 論文（Paper）
+
+- **機器人與具身智慧**
+    - **[MimicNow](https://arxiv.org/abs/2612.39768)**（UC Berkeley＋University of Chicago，arXiv 2612.39768；[專案頁](https://mimicnow.github.io)、[demo](https://mimicnow.github.io/demo/)、[程式碼](https://github.com/wangyenjen/MimicNow)）— 人形機器人全身動作追蹤：一張 RTX 5090 訓練 15 分鐘，單一策略在模擬中追蹤 129,514 段 BONES-SEED 動作零失敗，並零樣本部署到實體 Unitree G1；用世界模型篩檢失敗動作，並以碰撞幾何屏障避開模型不可靠的區域。程式碼 Apache-2.0，附 checkpoint。⚠️ 成績為作者自報；15 分鐘不含資料準備與編譯快取；訓練資料限非商業學術或年營收低於 100 萬美元的公司；沒有實機部署程式。
+
 ---
 
 ## 📝 這次整理改了什麼
@@ -467,3 +472,4 @@
 - 3D 建模與生成的 3D 重建與高斯點雲區新增 Difix3D+（NVIDIA 用單步擴散模型修復 NeRF／3DGS 瑕疵，限非商業；後繼版為 Fixer）。
 - 資安的「AI agent 提示注入攻防評測」改名「LLM 紅隊與提示注入評測」，新增 garak（NVIDIA 的 LLM 弱點掃描器，Apache-2.0）。
 - 資安的滲透測試區新增 OpenHack（本機原始碼掃描＋網頁應用滲透測試，發現附實跑過的 PoC，AGPL-3.0）。
+- 新增「📄 論文（Paper）」分類（16-論文），收錄 MimicNow（15 分鐘訓練的人形機器人動作追蹤）。
