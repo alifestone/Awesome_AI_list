@@ -356,6 +356,7 @@
 
 - **機器人與具身智慧**
     - **[MimicNow](https://arxiv.org/abs/2612.39768)**（UC Berkeley＋University of Chicago，arXiv 2612.39768；[專案頁](https://mimicnow.github.io)、[demo](https://mimicnow.github.io/demo/)、[程式碼](https://github.com/wangyenjen/MimicNow)）— 人形機器人全身動作追蹤：一張 RTX 5090 訓練 15 分鐘，單一策略在模擬中追蹤 129,514 段 BONES-SEED 動作零失敗，並零樣本部署到實體 Unitree G1；用世界模型篩檢失敗動作，並以碰撞幾何屏障避開模型不可靠的區域。程式碼 Apache-2.0，附 checkpoint。⚠️ 成績為作者自報；15 分鐘不含資料準備與編譯快取；訓練資料限非商業學術或年營收低於 100 萬美元的公司；沒有實機部署程式。
+    - **[Think Slow, Act Fast](https://arxiv.org/abs/2612.32909)**（臺灣大學，arXiv 2612.32909；[專案頁](https://think-slow-act-fast.github.io)）— 讓推理很慢的前沿 agent 教機械手臂做動態任務：agent 思考時暫停 MuJoCo 模擬，示範完再擴增並蒸餾成即時策略。每個任務 20 段 agent 示範、不需人類示範，真機接滾球 75%、投進移動籃子 65%、接彈跳球 45%（agent 直接控制全為 0%）。⚠️ 程式碼尚未釋出；成績為作者自報，每項只有 20 次試驗；每個任務要各自重建場景與訓練。
 
 ---
 
@@ -473,3 +474,4 @@
 - 資安的「AI agent 提示注入攻防評測」改名「LLM 紅隊與提示注入評測」，新增 garak（NVIDIA 的 LLM 弱點掃描器，Apache-2.0）。
 - 資安的滲透測試區新增 OpenHack（本機原始碼掃描＋網頁應用滲透測試，發現附實跑過的 PoC，AGPL-3.0）。
 - 新增「📄 論文（Paper）」分類（16-論文），收錄 MimicNow（15 分鐘訓練的人形機器人動作追蹤）。
+- 論文新增 Think Slow, Act Fast（暫停模擬讓前沿 agent 示範，再蒸餾成即時的動態操作策略；程式碼未釋出）。
