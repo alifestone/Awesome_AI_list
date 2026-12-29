@@ -229,6 +229,7 @@
     - **[open-kritt](https://github.com/Kritt-ai/open-kritt)** — 自架的 AI 漏洞研究平台：把研究拆成小任務，交給 Codex／Claude Code 平行執行，再驗證、排序與去重。AGPL-3.0。
     - **[Cloudflare Security Audit Skill](https://github.com/cloudflare/security-audit-skill)**（Cloudflare）— coding agent 資安稽核 skill，其內部漏洞挖掘 harness 的起點：偵查 → 依覆蓋率帳本分派 hunter → 對抗式驗證 → 結構化 `findings.json` → 獨立複核 → 報告；預設只給指引，明確要求才跑完整稽核。執行目標程式碼前要求 OS 層級沙箱。MIT。
     - **[Nuclei](https://github.com/projectdiscovery/nuclei)**（ProjectDiscovery）— 以 YAML 模板為基礎的弱點掃描器，支援以 AI prompt 產生模板與 LLM 語意比對。MIT。（原清單誤拼為「nulcei」）
+    - **[XSStrike](https://github.com/s0md3v/XSStrike)** — 專門找網頁 XSS 的 Python CLI：分析輸入反射的位置與過濾規則後組出 payload，可爬站測表單、標出可疑的 DOM XSS、辨識 WAF。本身不是 AI 工具。GPL-3.0。⚠️ 會主動送出攻擊 payload 並提交表單，僅限授權目標；維護緩慢，WAF 與 JS 漏洞資料停在 2019 年，發現需自行在瀏覽器驗證。
     - **[Nuclei MCP](https://github.com/addcontent/nuclei-mcp)** — 第三方 MCP server，讓 AI 呼叫 Nuclei 掃描與管理模板。⚠️ 早期專案，README 有佔位符連結。MIT。
     - **[OWASP CVE Lite CLI](https://github.com/OWASP/cve-lite-cli)** — 本機執行的 JS/TS 相依套件弱點掃描，直接給出修正指令；支援 SARIF、SBOM、離線模式。本身不是 AI 工具。MIT。
     - **[SecurityContext](https://securitycontext.com/)**（ProjectDiscovery）— 開源軟體資安情資查詢服務：公開 GitHub 倉庫、套件、原生函式庫、NVD 產品與 CVE 的暴露情況（相依 advisory、惡意版本、洩漏憑證數、修補歷史、KEV／EPSS／公開 exploit／Nuclei 模板），可批次檢查技術棧、掃描新倉庫、訂閱 RSS。免費免登入，REST（加 `.md` 回 Markdown）＋ MCP（`https://mcp.securitycontext.com`）；匿名每分鐘 60 次。託管服務，未標示授權。
@@ -475,3 +476,4 @@
 - 資安的滲透測試區新增 OpenHack（本機原始碼掃描＋網頁應用滲透測試，發現附實跑過的 PoC，AGPL-3.0）。
 - 新增「📄 論文（Paper）」分類（16-論文），收錄 MimicNow（15 分鐘訓練的人形機器人動作追蹤）。
 - 論文新增 Think Slow, Act Fast（暫停模擬讓前沿 agent 示範，再蒸餾成即時的動態操作策略；程式碼未釋出）。
+- 資安的程式碼漏洞研究 / 弱點掃描區新增 XSStrike（網頁 XSS 專用掃描器，非 AI 工具，GPL-3.0）。

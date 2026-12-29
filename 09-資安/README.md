@@ -190,6 +190,15 @@ Go 寫的網站爬蟲與被動偵察 CLI：從 stdin 讀 URL 清單，爬完整�
 - 上線前從外部檢查自家網站有沒有暴露密鑰、除錯訊息或 `.bak`／`.env` 檔。
 - 用 `-json` 輸出接給 AI agent 或 Nuclei 做後續驗證。
 
+### [XSStrike](XSStrike.md)
+
+專門找網頁 XSS 漏洞的 Python CLI：先分析輸入反射在回應的哪個位置、哪些字元被過濾，再依此組出 payload；也能爬站測表單、標出可疑的 DOM XSS、辨識 WAF。本身不是 AI 工具。約 15.4k stars。⚠️ 會主動送出攻擊 payload 並提交表單，僅限授權目標；維護緩慢，WAF 與 JS 漏洞資料停在 2019 年。GPL-3.0。
+
+可以做到：
+- 授權測試中檢查參數有沒有反射型 XSS。
+- 上線前檢查自家搜尋頁與表單的輸出編碼。
+- 在靶場學習不同輸出位置的 XSS 成因。
+
 ### [Nuclei MCP](Nuclei-MCP.md)
 
 第三方 MCP server，讓 Claude Code 等 AI 用戶端呼叫 Nuclei。⚠️ 早期專案，可能有破壞性變更。MIT。
@@ -272,7 +281,7 @@ Cisco 把內部安全評估系統的設計提煉成的開放規格：8 個核心
 
 - **分析二進位程式**：Ghidra + GhidraMCP；要一個 MCP 涵蓋原生程式、Electron、APK、WASM 等多種目標：REA；不想裝 Ghidra／IDA、要快速反編譯整個二進位給 agent 查：Zword。
 - **滲透測試**：先從 Pentest Copilot 或 Claude-Red 開始；專做 bug bounty 與外部紅隊、要整套流程到報告：Claude-BugHunter；要多 agent 自主化：Pentest Swarm AI；要有範圍管控與報告的紅隊演練平台：ARES；要有 Web 主控台、資產／漏洞管理的團隊平台：CyberStrikeAI；終端機裡打內網與 AD、要跨 session 記住進度：PentestCode；不分角色、靠共享黑板自主搜尋、可隨時插入人類提示：Cairn；有原始碼、想在 CI 裡對 staging 網頁應用跑只報已實證漏洞的白箱測試：Shannon；要完整 kill chain、含 C2 與 AD／雲端的自主紅隊演練（在隔離環境）：Decepticon；想用同一個本機儀表板做原始碼掃描與黑箱網頁滲透測試：OpenHack。
-- **審查自己的程式碼**：直接在 coding agent 裡跑完整稽核用 Cloudflare Security Audit Skill，要自架平台做大規模 AI 審查用 open-kritt，已知漏洞掃描用 Nuclei，從外部爬網站找外洩密鑰、端點與敏感檔案用 cariddi，JS/TS 相依套件用 CVE Lite CLI；要讓 agent 查某個套件、倉庫或 CVE 的資安情資（是否被利用、誰受影響）用 SecurityContext。
+- **審查自己的程式碼**：直接在 coding agent 裡跑完整稽核用 Cloudflare Security Audit Skill，要自架平台做大規模 AI 審查用 open-kritt，已知漏洞掃描用 Nuclei，從外部爬網站找外洩密鑰、端點與敏感檔案用 cariddi，專測網頁參數與表單的 XSS 用 XSStrike，JS/TS 相依套件用 CVE Lite CLI；要讓 agent 查某個套件、倉庫或 CVE 的資安情資（是否被利用、誰受影響）用 SecurityContext。
 - **檢查下載的模型檔（GGUF、chat template）有沒有被動手腳**：GGUF Radar。
 - **監控組織在 Hugging Face Hub 上的異常活動**（Enterprise 方案）：Hugging Face Nightwatch。
 - **測試自己的 LLM 應用（紅隊）**：想用現成的大量攻擊探針直接掃模型或端點：garak；想用 YAML 自訂測試案例、連品質一起評：[Promptfoo](../06-Agent-框架與編排/Promptfoo.md)，和偏品質評測的 [DeepEval](../06-Agent-框架與編排/DeepEval.md) 一起放在 Agent 框架類的「LLM 評測」。
