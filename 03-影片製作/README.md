@@ -214,6 +214,14 @@ AI 影像／影片生成平台 Higgsfield 的 MCP server，不需 API key 就能
 - 讓 Claude 依 brief 規劃整套製作：Higgsfield 生素材 → Blender 建 3D → After Effects 合成。
 - 交付可繼續編輯的 AE／Premiere 專案，而不只是壓平的 MP4。
 
+### [MartLLM](MartLLM.md)
+
+AI 模型市集的 MCP server 與 Claude 外掛：一個帳號、一份預付餘額，讓 Claude、ChatGPT、Cursor 列模型、先報價，再生成影片、圖片、音樂與語音。另有免帳號、只能查價的 `/mcp/public`。商業服務（外掛 MIT）。
+
+可以做到：
+- 在 Claude Code 或 Claude app 裡說一句話，agent 先報價、再生成影片並存檔。
+- 生成前比較不同模型的價格與可用參數，不扣錢。
+
 ### [BeatDesign](BeatDesign.md)
 
 本機跑的 AI 圖片／影片工作台，自稱開源版 Higgsfield：無限畫布上生成與比較素材，再接到瀏覽器內的時間軸剪輯、加字幕並匯出 MP4。開放 29 個 MCP tool，讓 Claude Code、Codex 等 agent 操作同一個專案。生成只接 BeatAPI（需自備 key）。Apache-2.0。
