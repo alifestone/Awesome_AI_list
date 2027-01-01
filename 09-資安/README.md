@@ -247,6 +247,15 @@ Hugging Face 給 Enterprise 客戶的付費加購服務：資安 agent 即時掃
 - 私有倉庫被意外或惡意公開時，馬上知道是誰、從哪裡、有沒有外部下載。
 - 讓 agent 先讀完 Hub 活動紀錄，只把值得處理的事件推給資安團隊。
 
+### [Trapman](Trapman.md)
+
+專門拖住 AI 攻擊 agent（如 ARTEX）的蜜罐迷宮：假扮成虛構公司的網路，每個服務都洩漏一點真的能用的線索，但只會通往下一台假主機，沒有終點。附儀表板，可看訪客路徑、判斷是不是 AI agent、估算對方花掉的 token。本身不用 LLM，只需 Node 20+、無相依套件。2026-12 底才建立。Apache-2.0。⚠️ 公開部署要用隔離的專用主機與網域；會記錄 IP 等個人資料；建議首次部署前就開 `TRAP_COMPACT=1`，否則容易被識破。
+
+可以做到：
+- 在閒置網域上誘捕 AI 攻擊 agent，消耗對方的時間與 token，並記錄手法。
+- 用 token 與 cookie 誘餌，把換過 IP 的同一個操作者連起來。
+- 在隔離環境測試自己的滲透測試 agent 會不會被誘餌拖住。
+
 ## LLM 紅隊與提示注入評測
 
 ### [garak](garak.md)
@@ -284,6 +293,7 @@ Cisco 把內部安全評估系統的設計提煉成的開放規格：8 個核心
 - **審查自己的程式碼**：直接在 coding agent 裡跑完整稽核用 Cloudflare Security Audit Skill，要自架平台做大規模 AI 審查用 open-kritt，已知漏洞掃描用 Nuclei，從外部爬網站找外洩密鑰、端點與敏感檔案用 cariddi，專測網頁參數與表單的 XSS 用 XSStrike，JS/TS 相依套件用 CVE Lite CLI；要讓 agent 查某個套件、倉庫或 CVE 的資安情資（是否被利用、誰受影響）用 SecurityContext。
 - **檢查下載的模型檔（GGUF、chat template）有沒有被動手腳**：GGUF Radar。
 - **監控組織在 Hugging Face Hub 上的異常活動**（Enterprise 方案）：Hugging Face Nightwatch。
+- **誘捕並觀察 AI 攻擊 agent**：Trapman（架在隔離的專用主機上）。
 - **測試自己的 LLM 應用（紅隊）**：想用現成的大量攻擊探針直接掃模型或端點：garak；想用 YAML 自訂測試案例、連品質一起評：[Promptfoo](../06-Agent-框架與編排/Promptfoo.md)，和偏品質評測的 [DeepEval](../06-Agent-框架與編排/DeepEval.md) 一起放在 Agent 框架類的「LLM 評測」。
 - **想在本機用不上雲的資安專用模型**：[OrcaCyber Nano 1.0](../10-模型/OrcaCyber-Nano-1.0.md)（在模型類）。
 - **量測 agent 抵抗提示注入的能力、比較防禦方法**：AgentDojo（研究用基準）；對自己的應用做紅隊測試則用 garak 或 Promptfoo。
